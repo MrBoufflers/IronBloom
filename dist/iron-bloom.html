@@ -1,0 +1,1832 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iron Bloom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&family=Federo&display=swap" rel="stylesheet">
+<style>/* Iron Bloom : direction artistique steampunk × Art nouveau (provisoire). Règle de lisibilité : aucun texte sous 16 px (1rem). */
+:root {
+  --fond: #17120e;
+  --panneau: rgba(38, 30, 23, .92);
+  --panneau2: #2e251c;
+  --bord: rgba(184, 145, 58, .35);
+  --laiton: #c9a24a;
+  --laiton-clair: #e6c878;
+  --cuivre: #b76a3a;
+  --vdg: #5fb3a8;
+  --ivoire: #efe6d2;
+  --texte: #efe6d2;
+  --muted: #b5a68b;
+  --alerte: #e0614a;
+  --d-A: #9C4A2F;
+  --d-S: #3E8E86;
+  --d-C: #B8913A;
+  --d-V: #6B4A7A;
+  --d-P: #5E8A4A;
+  --d-X: #D9D2C0;
+  --cal: #7a1f1f;
+  --bre: #8a7a5a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { font-size: 16px; }
+html, body { margin: 0; }
+body {
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(201, 162, 74, .18) 0%, transparent 55%),
+    radial-gradient(ellipse at 0% 100%, rgba(62, 142, 134, .14) 0%, transparent 50%),
+    radial-gradient(ellipse at 100% 100%, rgba(156, 74, 47, .16) 0%, transparent 50%), var(--fond);
+  color: var(--texte);
+  font: 1.0625rem/1.4 "Alegreya Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+}
+h1, h2, h3, h4 { font-family: "Federo", "Alegreya Sans", serif; margin: 0 0 .5em; letter-spacing: .03em; font-weight: 400; }
+h2 { font-size: 1.7rem; color: var(--laiton-clair); }
+h3 { font-size: 1.2rem; color: var(--laiton); margin-top: .8em; }
+h4 { font-size: 1.15rem; display: flex; align-items: center; gap: .4em; margin-top: .6em; }
+p { margin: .35em 0; }
+.muted { color: var(--muted); }
+.alerte { color: var(--alerte); font-weight: 700; }
+button {
+  font: inherit; font-size: 1rem; color: var(--texte); background: linear-gradient(#3a2f24, #2a2119); border: 1px solid var(--bord); border-radius: 8px;
+  padding: .45em .85em; cursor: pointer; display: inline-flex; align-items: center; gap: .35em;
+}
+button:hover:not(:disabled) { border-color: var(--laiton); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button.primaire { background: linear-gradient(#b8913a, #8a6a24); color: #1b140c; border-color: var(--laiton-clair); font-weight: 700; }
+button.primaire:hover:not(:disabled) { filter: brightness(1.1); }
+button.fin { background: linear-gradient(#3E8E86, #2a645e); color: var(--ivoire); border-color: var(--vdg); }
+input[type=text], select { font: inherit; font-size: 1rem; color: var(--texte); background: #1f1812; border: 1px solid var(--bord); border-radius: 6px; padding: .4em .6em; }
+
+/* ------------------------------------------------------------------ accueil */
+.accueil { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2rem; position: relative; overflow: hidden; }
+.ornement { position: absolute; width: min(80vw, 640px); color: rgba(201, 162, 74, .14); animation: tourne 120s linear infinite; }
+@keyframes tourne { to { transform: rotate(360deg); } }
+.titre-accueil { font-size: clamp(3rem, 10vw, 6.5rem); color: var(--laiton-clair); margin: 0; position: relative; text-shadow: 0 2px 0 #5a4314, 0 0 30px rgba(201, 162, 74, .35); letter-spacing: .08em; }
+.sous-titre { font-family: "Federo", serif; font-size: 1.4rem; color: var(--vdg); letter-spacing: .2em; position: relative; }
+.pitch { max-width: 36rem; color: var(--muted); position: relative; }
+.menu-accueil { position: relative; margin-top: 1.5rem; display: flex; flex-direction: column; gap: .8rem; align-items: center; }
+.ligne-menu { display: flex; gap: .8rem; flex-wrap: wrap; justify-content: center; }
+.btn-noble { font-family: "Federo", serif; font-size: 1.2rem; padding: .7em 1.4em; border-radius: 30px; }
+.btn-noble.prim { background: linear-gradient(#d4ad55, #8a6a24); color: #1b140c; border-color: var(--laiton-clair); }
+.version-accueil { position: absolute; bottom: 1rem; color: var(--muted); }
+
+/* ------------------------------------------------------------------ écran de jeu */
+.ecran-jeu { display: grid; grid-template-columns: 300px 1fr 320px; grid-template-rows: auto 1fr auto; grid-template-areas: "haut haut haut" "g c d" "bas bas bas"; height: 100vh; gap: 8px; padding: 8px; }
+.barre-haut { grid-area: haut; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; background: var(--panneau); border: 1px solid var(--bord); border-radius: 10px; padding: .4rem .8rem; }
+.logo { font-family: "Federo", serif; font-size: 1.3rem; color: var(--laiton-clair); letter-spacing: .12em; }
+.logo small { font-size: 1rem; color: var(--muted); letter-spacing: 0; }
+.haut-info { display: flex; gap: .8rem; flex-wrap: wrap; align-items: center; flex: 1; }
+.haut-outils { display: flex; gap: .4rem; flex-wrap: wrap; }
+.col-g, .col-c, .col-d { overflow-y: auto; background: var(--panneau); border: 1px solid var(--bord); border-radius: 10px; padding: .5rem .7rem; min-height: 0; }
+.col-g { grid-area: g; } .col-c { grid-area: c; } .col-d { grid-area: d; }
+.col-g h3:first-child, .col-c h3:first-child, .col-d h3:first-child { margin-top: 0; }
+.barre-bas { grid-area: bas; background: var(--panneau); border: 1px solid var(--bord); border-radius: 10px; padding: .4rem .7rem; max-height: 42vh; overflow-y: auto; }
+
+.tagj { display: inline-flex; align-items: center; gap: .35em; font-weight: 700; color: var(--cj); }
+.tagj i { width: .8em; height: .8em; border-radius: 50%; background: var(--cj); box-shadow: 0 0 0 2px rgba(255, 255, 255, .25); display: inline-block; }
+.tagj em.ia { font-style: normal; font-size: 1rem; color: var(--muted); border: 1px solid var(--bord); border-radius: 4px; padding: 0 .25em; }
+
+/* Gouverneurs */
+.gouv { border: 1px solid var(--bord); border-left: 5px solid var(--cj); border-radius: 8px; padding: .4rem .5rem; margin-bottom: .5rem; background: rgba(0, 0, 0, .18); }
+.gouv.actif { box-shadow: 0 0 0 2px var(--cj), 0 0 14px rgba(201, 162, 74, .25); }
+.gouv-tete { display: flex; justify-content: space-between; align-items: center; }
+.ray-tot { font-family: "Federo", serif; font-size: 1.5rem; color: var(--laiton-clair); }
+.jauge { height: 6px; background: rgba(255, 255, 255, .08); border-radius: 3px; margin: .2rem 0 .3rem; overflow: hidden; }
+.jauge i { display: block; height: 100%; background: linear-gradient(90deg, var(--cuivre), var(--laiton-clair)); }
+.gouv-info { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
+.jeton-prim { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; background: var(--dc); color: #fff; border: 2px solid var(--laiton-clair); }
+.statut { display: block; color: var(--alerte); margin-top: .2rem; }
+.gouv-ed, .gouv-br { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: .3rem; }
+.mini-ed { background: var(--dc); color: #fff; border-radius: 5px; padding: .05em .4em; }
+.mini-ed b { color: var(--laiton-clair); }
+.mini-br { border: 1px solid var(--bord); border-radius: 5px; padding: .05em .4em; color: var(--muted); }
+
+/* couleurs des Domaines */
+.d-A { --dc: var(--d-A); } .d-S { --dc: var(--d-S); } .d-C { --dc: var(--d-C); } .d-V { --dc: var(--d-V); } .d-P { --dc: var(--d-P); } .d-X { --dc: var(--d-X); }
+.pastille { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; background: var(--dc); color: #fff; flex: none; }
+.pastille.d-X { color: #3a2f24; }
+.pastille.cal { background: var(--cal); } .pastille.bre { background: var(--bre); }
+.pip { display: inline-flex; align-items: center; gap: .1em; background: var(--dc); color: #fff; border-radius: 4px; padding: 0 .3em; margin-right: .2em; font-weight: 700; }
+.pip.d-X { color: #3a2f24; }
+
+/* Plan Directeur */
+.rangee { display: flex; gap: .6rem; align-items: stretch; margin-bottom: .5rem; }
+.rangee-lbl { font-family: "Federo", serif; color: var(--laiton); width: 6.5rem; flex: none; display: flex; flex-direction: column; justify-content: center; }
+.rangee-lbl small { font-family: "Alegreya Sans", sans-serif; font-size: 1rem; color: var(--muted); }
+.rangee-eds { display: flex; gap: .5rem; flex-wrap: wrap; }
+.edifice { width: 13.5rem; border-radius: 10px; background: linear-gradient(180deg, color-mix(in srgb, var(--dc) 55%, #1b140c), #241c15 70%); border: 2px solid color-mix(in srgb, var(--dc) 70%, var(--laiton)); padding: .4rem .5rem; position: relative; }
+.edifice.cliquable { cursor: pointer; }
+.edifice.cliquable:hover { box-shadow: 0 0 0 2px var(--laiton-clair); }
+.edifice.choisi { box-shadow: 0 0 0 3px var(--laiton-clair), 0 0 18px rgba(230, 200, 120, .45); }
+.ed-haut { display: flex; gap: .4rem; align-items: flex-start; }
+.niv { font-family: "Federo", serif; color: var(--laiton-clair); }
+.ed-nom { flex: 1; font-weight: 700; line-height: 1.15; }
+.ray { font-family: "Federo", serif; font-size: 1.3rem; color: #1b140c; background: radial-gradient(circle, var(--laiton-clair), var(--laiton)); border-radius: 50%; width: 2rem; height: 2rem; display: grid; place-items: center; flex: none; }
+.ed-cout { margin: .3rem 0 .2rem; display: flex; flex-wrap: wrap; gap: .15rem; }
+.ed-type { color: var(--muted); }
+.fond { margin-top: .3rem; border-top: 1px dashed var(--bord); padding-top: .2rem; color: var(--cj); }
+
+/* cartes */
+.carte { width: 6.2rem; min-height: 6.6rem; border-radius: 9px; padding: .35rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .2rem; text-align: center; position: relative; border: 2px solid rgba(255, 255, 255, .15); flex: none; line-height: 1.1; }
+.carte .sym { font-size: 1.9rem; line-height: 1; }
+.carte .nom { font-size: 1rem; }
+.carte.dom { background: linear-gradient(160deg, var(--dc), color-mix(in srgb, var(--dc) 55%, #120d09)); color: #fff; border-color: color-mix(in srgb, var(--dc) 60%, #fff); }
+.carte.d-X { color: #2a2119; }
+.carte.cal { background: linear-gradient(160deg, #8f2a22, #3e0f0d); color: #ffd9cc; border-color: #e0614a; }
+.carte.bre { background: linear-gradient(160deg, #6e6248, #2f281d); color: var(--ivoire); border-color: var(--laiton); }
+.carte.dos { background: repeating-linear-gradient(45deg, #2b231b 0 8px, #33291f 8px 16px); color: var(--laiton); border-color: var(--bord); }
+.carte.vide { background: rgba(0, 0, 0, .2); border: 2px dashed var(--bord); color: var(--muted); }
+.carte.vue-secrete { outline: 2px dashed var(--vdg); outline-offset: 2px; }
+.carte .badge { position: absolute; top: -.6rem; right: -.4rem; background: var(--vdg); color: #102; border-radius: 8px; padding: 0 .3em; font-size: 1rem; }
+.carte[data-a] { cursor: pointer; }
+.carte.jouable { box-shadow: 0 0 0 2px var(--laiton-clair); }
+.carte.terne { opacity: .4; }
+.carte.choisie { transform: translateY(-8px); box-shadow: 0 0 0 3px var(--vdg), 0 6px 16px rgba(0, 0, 0, .5); }
+
+/* Frontière */
+.ligne-front { display: flex; gap: 1rem; flex-wrap: wrap; align-items: flex-start; }
+.slots { display: flex; gap: .5rem; }
+.slot-front { display: flex; flex-direction: column; align-items: center; gap: .2rem; }
+.slot-front .pos { font-family: "Federo", serif; color: var(--laiton); }
+.slot-front.cible .carte { box-shadow: 0 0 0 2px var(--vdg); cursor: pointer; }
+.tas { display: flex; gap: .6rem; }
+.tas-pile { display: flex; flex-direction: column; align-items: center; gap: .2rem; color: var(--muted); }
+.aide { color: var(--vdg); font-family: "Alegreya Sans", sans-serif; font-size: 1rem; margin-left: .5rem; }
+
+/* colonne de droite */
+.prims { display: flex; flex-direction: column; gap: .25rem; }
+.prim-l { display: grid; grid-template-columns: auto 1fr auto; gap: .5rem; align-items: center; }
+.info { min-height: 6rem; }
+.journal p { margin: .15rem 0; padding-left: .5rem; border-left: 3px solid var(--cj); }
+.journal.court { max-height: 30vh; overflow-y: auto; }
+
+/* barre du bas */
+.main-tete { color: var(--muted); margin-bottom: .3rem; }
+.bas-corps { display: flex; gap: 1rem; align-items: flex-start; flex-wrap: wrap; }
+.main { display: flex; gap: .45rem; flex-wrap: wrap; flex: 1; padding-top: .5rem; min-width: 300px; }
+.actions { width: 440px; max-width: 100%; display: flex; flex-direction: column; gap: .4rem; }
+.consigne { color: var(--laiton-clair); font-weight: 700; }
+.ligne-btn { display: flex; gap: .4rem; flex-wrap: wrap; align-items: center; }
+.compte { color: var(--muted); }
+.cout-final .pip { margin-bottom: .2rem; }
+.option { display: flex; gap: .4rem; align-items: center; cursor: pointer; }
+.option input { width: 1.1rem; height: 1.1rem; }
+.main-cachee { padding: 1rem; color: var(--muted); text-align: center; }
+
+/* fenêtres */
+.voile { position: fixed; inset: 0; background: rgba(10, 7, 5, .72); display: grid; place-items: center; z-index: 50; padding: 1rem; }
+.voile.opaque { background: #120d09; }
+.fenetre { background: var(--panneau2); border: 1px solid var(--laiton); border-radius: 14px; padding: 1.2rem 1.4rem; max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; box-shadow: 0 10px 40px rgba(0, 0, 0, .6); }
+.fenetre.large { max-width: 980px; }
+.fermer { position: absolute; top: .6rem; right: .6rem; }
+.options { display: flex; flex-direction: column; gap: .4rem; margin-top: .8rem; }
+.options button { justify-content: flex-start; text-align: left; }
+.cal-pop { display: flex; justify-content: center; margin-bottom: .6rem; }
+.passage { text-align: center; border-color: var(--cj); }
+.blason { width: 4rem; height: 4rem; margin: 0 auto .6rem; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; background: radial-gradient(circle at 40% 35%, #fff6, transparent 40%), var(--cj); border: 3px solid var(--laiton-clair); }
+.blason.petit { width: 1.6rem; height: 1.6rem; margin: 0; border-width: 2px; flex: none; }
+.ligne-j { display: flex; gap: .5rem; align-items: center; margin-bottom: .4rem; flex-wrap: wrap; }
+.ligne-j input { flex: 1; min-width: 10rem; }
+.bascule { display: inline-flex; border: 1px solid var(--bord); border-radius: 8px; overflow: hidden; }
+.bascule button { border: 0; border-radius: 0; background: transparent; }
+.bascule button.on { background: var(--laiton); color: #1b140c; font-weight: 700; }
+.bascule.grande button { padding: .5em 1.1em; }
+.legende { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: .6rem; }
+.legende > div { background: rgba(0, 0, 0, .2); border: 1px solid var(--bord); border-radius: 8px; padding: .5rem .6rem; }
+.scores { width: 100%; border-collapse: collapse; margin: .8rem 0; }
+.scores th, .scores td { border-bottom: 1px solid var(--bord); padding: .35rem .4rem; text-align: left; vertical-align: top; }
+.scores tr.gagnant td { background: rgba(201, 162, 74, .14); }
+.victoire h2 { font-size: 2rem; }
+
+/* livret */
+.livret table { border-collapse: collapse; margin: .6rem 0; width: 100%; }
+.livret th, .livret td { border: 1px solid var(--bord); padding: .3rem .45rem; text-align: left; vertical-align: top; }
+.livret th { background: rgba(201, 162, 74, .12); }
+.livret pre { background: #120d09; border: 1px solid var(--bord); border-radius: 8px; padding: .6rem; overflow-x: auto; font-size: 1rem; }
+.livret code { font-size: 1rem; }
+.livret hr { border: 0; border-top: 1px solid var(--bord); margin: 1rem 0; }
+.livret h1 { color: var(--laiton-clair); font-size: 2.2rem; }
+
+#toast { position: fixed; bottom: 1.2rem; left: 50%; transform: translateX(-50%) translateY(250%); visibility: hidden; background: #3a1a14; border: 1px solid var(--alerte); color: var(--ivoire); padding: .6rem 1rem; border-radius: 10px; z-index: 80; transition: transform .25s; max-width: 90vw; }
+#toast.visible { transform: translateX(-50%) translateY(0); visibility: visible; }
+
+@media (max-width: 1150px) {
+  .ecran-jeu { grid-template-columns: 1fr; grid-template-rows: auto auto auto auto auto; grid-template-areas: "haut" "c" "bas" "g" "d"; height: auto; }
+  .barre-bas { max-height: none; }
+}
+</style></head>
+<body><div id="app"></div>
+<script>const VERSIONS = [{"v": "0.0.1", "items": ["Premier prototype jouable en local : 2 à 6 Gouverneurs, humains ou IA, sur un seul écran (écran de passage entre humains pour cacher les mains).", "Moteur de règles complet d'après le livret v1.1 et la liste des 107 cartes v1.1 : Frontière, Étendre, Bâtir (réductions, Primautés, taxe), Délibérer, Poser les fondations (et vol), 9 Calamités, 12 Brevets et leurs fenêtres de jeu, 30 Édifices et leurs pouvoirs, fin de partie et décompte.", "Lectures D1–D4 et V1–V23 du livret appliquées telles quelles ; interprétations supplémentaires nécessaires au code : `docs/decisions.md` (à valider).", "IA gloutonne et honnête, trois profils."]}];
+const LIVRET = "<h1>IRON BLOOM</h1>\n<h2>Livret de règles — version 1.1</h2>\n<p><i>Titre provisoire (disponibilité à vérifier). Refonte de TIANXIA v1.0 : nouveau thème, mêmes mécaniques, règles ambiguës précisées.</i></p>\n<p><b>Statut :</b> version de travail pour test. Les repères <b>[D1]–[D4]</b> et <b>[V1]–[V23]</b> renvoient à la section « Points à valider » en fin de livret : ce sont les endroits où une lecture a dû être choisie. Rien n'y est tranché définitivement.</p>\n<p><b>Documents liés :</b> <code>cartes-v1.1.md</code> (liste complète des 107 cartes et lexique des effets). En cas de contradiction entre le livret et un autre support (aide de jeu, carte), <b>le livret fait foi</b>, sauf pour un effet de carte qui déroge expressément à une règle.</p>\n<hr>\n<h2>Contexte</h2>\n<p>Un nouveau continent vient d'être découvert. Fer, vapeur et verre y affluent des vieux pays, et six cités rivales sont fondées sur ses côtes et ses plaines. Des gouverneurs ambitieux y poussent des ateliers, des gares, des académies et des parlements, avec l'idée de faire de leur cité la plus rayonnante du continent.</p>\n<p>Vous incarnez l'un de ces <b>Gouverneurs</b>. Pour faire rayonner votre cité, vous devrez :</p>\n<ul><li><b>Étendre</b> votre territoire vers la Frontière, au risque des Calamités ;</li><li><b>Bâtir</b> des Édifices publics : casernes, hôpitaux, bibliothèques, parlements ;</li><li><b>Dominer</b> les cinq Domaines de la vie d'une cité ;</li><li><b>Survivre</b> aux catastrophes et aux coups bas de vos rivaux ;</li><li><b>Surpasser</b> les autres cités.</li></ul>\n<p><i>(Les six cités sont, pour l'instant, de pures décorations : toutes les cités jouent avec les mêmes règles.)</i></p>\n<hr>\n<h2>But du jeu</h2>\n<p><b>Être le premier Gouverneur à atteindre ou dépasser 35 points de Rayonnement à la fin de son tour.</b> La fin de partie est alors déclenchée (voir « Fin de la partie »).</p>\n<p>À l'issue du décompte final, le Gouverneur dont le score est le plus élevé gagne et sa cité devient <b>la cité prépondérante du continent</b>.</p>\n<p><b>Joueurs : 2 à 6</b> [V1].</p>\n<hr>\n<h2>Matériel</h2>\n<h3>Cartes (107 au total)</h3>\n<p><b>30 cartes Édifice</b> (grand format), réparties en 3 niveaux : I, II, III (10 cartes chacun).</p>\n<p><b>77 cartes de la Pioche principale</b> (format standard) :</p>\n<ul><li><b>50 cartes Domaine</b> (5 Domaines × 10 exemplaires) : Armée, Savoir, Commerce, Civisme, Population ;</li><li><b>6 cartes Vapeur</b> : jokers universels ;</li><li><b>9 cartes Calamité</b> du Continent : événements négatifs ;</li><li><b>12 cartes Brevet</b> : inventions puissantes à usage unique (sauf mention contraire).</li></ul>\n<h3>Jetons et accessoires</h3>\n<ul><li><b>Jetons de Rayonnement</b> (valeurs 1, 5, 10) : réserve commune sans limite. À défaut de jetons, notez les points.</li><li><b>5 jetons de Primauté</b> : un par Domaine.</li><li><b>Chaque joueur dispose d'une pile personnelle « Brevets déposés »</b>, face visible [D2].</li></ul>\n<hr>\n<h2>Les cinq Domaines</h2>\n<p>Les cinq Domaines sont les ressources de votre cité. Chaque Édifice appartient à un Domaine ; il se paie avec des cartes Domaine.</p>\n<table><thead><tr><th>Code</th><th>Domaine</th><th>Représente</th><th>Sert à bâtir</th></tr></thead><tbody><tr><td><b>A</b></td><td>Armée</td><td>forces de défense, forts, fonderies d'armes</td><td>casernes, arsenaux, citadelles</td></tr><tr><td><b>S</b></td><td>Savoir</td><td>ingénieurs, savants, instruction</td><td>observatoires, académies, bibliothèques</td></tr><tr><td><b>C</b></td><td>Commerce</td><td>manufactures, échanges, finance</td><td>halles, gares, bourses</td></tr><tr><td><b>V</b></td><td>Civisme</td><td>institutions, lois, administration</td><td>tribunaux, parlements, services publics</td></tr><tr><td><b>P</b></td><td>Population</td><td>colons, santé, logement</td><td>hôpitaux, quartiers, villes nouvelles</td></tr></tbody></table>\n<p><i>(Le code V désigne le Civisme, la « vie civique » [D4].)</i></p>\n<p><b>Vapeur (carte joker)</b> : remplace n'importe quelle carte Domaine pour <b>payer un coût</b>. Elle n'est <b>pas</b> un type de Domaine : elle ne compte jamais comme un « type différent » pour les effets (par exemple pour la Citadelle d'Acier). Six exemplaires dans la Pioche principale.</p>\n<hr>\n<h2>Mise en place</h2>\n<p><b>1. La Pioche principale.</b> Mélangez les 50 cartes Domaine, les 6 Vapeur, les 9 Calamités et les 12 Brevets (<b>77 cartes</b>). Formez une pioche face cachée au centre.</p>\n<p><b>2. Le Plan Directeur.</b> C'est l'ensemble des Édifices disponibles pour tous.</p>\n<ol><li>Séparez les 30 Édifices en trois paquets selon leur niveau (I, II, III).</li><li>Mélangez chaque paquet séparément.</li><li>Révélez face visible : <b>4 Édifices de niveau I, 3 de niveau II, 2 de niveau III</b> (9 au total).</li><li>Placez les paquets restants, face cachée, à côté du niveau correspondant.</li></ol>\n<pre>NIVEAU III :  [Édifice] [Édifice]                      (paquet III)\nNIVEAU II  :  [Édifice] [Édifice] [Édifice]            (paquet II)\nNIVEAU I   :  [Édifice] [Édifice] [Édifice] [Édifice]  (paquet I)</pre>\n<p><b>3. La Frontière.</b> C'est une ligne de 5 cartes qui représente les terres inexplorées. Piochez 5 cartes de la Pioche principale et alignez-les de gauche à droite :</p>\n<ul><li><b>Positions 1 et 2 : face visible</b> (terres connues) ;</li><li><b>Positions 3, 4 et 5 : face cachée</b> (terres inexplorées).</li></ul>\n<pre>[Visible] [Visible] [Cachée] [Cachée] [Cachée]\n    1         2        3        4        5</pre>\n<p>La Frontière se remplit toujours de gauche à droite.</p>\n<p><b>4. La défausse.</b> Créez une défausse face visible à côté de la pioche. <b>Seule la carte du dessus est visible de tous.</b> Le reste de la défausse n'est consultable que par un joueur dont un effet l'y autorise, et en privé [D3]. On ne change jamais l'ordre de la défausse. <i>Quand la pioche est vide, mélangez la défausse pour former une nouvelle pioche</i> [V2].</p>\n<p><b>5. Main de départ.</b> Chaque joueur pioche <b>3 cartes</b>. Si un joueur pioche une Calamité :</p>\n<ol><li>il la montre aux autres joueurs ;</li><li>il la remet dans la Pioche principale ;</li><li>la pioche est remélangée ;</li><li>il pioche une nouvelle carte.</li></ol>\n<p>Répétez jusqu'à ce que chaque joueur ait 3 cartes sans Calamité.</p>\n<p><b>6. Jetons.</b> Placez les jetons de Rayonnement en réserve. Placez les <b>5 jetons de Primauté</b> (Armée, Savoir, Commerce, Civisme, Population) à la vue de tous. <b>Au début de la partie, personne ne détient aucune Primauté.</b></p>\n<p><b>7. Premier joueur.</b> Choisissez-le au hasard. Le jeu se déroule dans le sens des aiguilles d'une montre.</p>\n<hr>\n<h2>Déroulement d'un tour</h2>\n<p>Un tour comporte <b>trois phases</b> :</p>\n<ol><li><b>Début de tour</b> : vérification de la main, effets de début de tour ;</li><li><b>Action</b> : effectuez <b>exactement une</b> action parmi quatre ;</li><li><b>Fin de tour</b> : reconstitution de la Frontière, vérification du seuil de 35.</li></ol>\n<hr>\n<h2>Phase 1 : début de tour</h2>\n<h3>Limite de main</h3>\n<p><b>Limite de base : 7 cartes.</b> Si vous avez plus de cartes en main, défaussez jusqu'à revenir à votre limite.</p>\n<ul><li>Certains Édifices modifient cette limite (8 ou 9). Si plusieurs s'appliquent, c'est la plus haute qui compte. La Calamité Sabotage impose une limite de 5, qui prime tant qu'elle dure [V22].</li><li><b>La limite n'est vérifiée qu'ici</b>, au début de votre tour : vous pouvez dépasser votre limite pendant votre tour et pendant celui des autres.</li></ul>\n<p><i>Exemple : vous commencez votre tour avec 9 cartes en main. Votre limite est de 7. Vous devez défausser 2 cartes de votre choix.</i></p>\n<h3>Effets de début de tour</h3>\n<p>Certains Édifices ont un effet « Au début de votre tour ». Résolvez-les maintenant, dans l'ordre de votre choix.</p>\n<p><i>Exemple : vous possédez le Fort de la Frontière (Passif : au début de votre tour, gagnez 1 Rayonnement). Prenez 1 jeton de Rayonnement.</i></p>\n<hr>\n<h2>Phase 2 : action</h2>\n<p>Vous devez effectuer <b>exactement une</b> action parmi les quatre suivantes :</p>\n<ol><li><b>ÉTENDRE</b> : prendre des cartes à la Frontière ;</li><li><b>BÂTIR</b> : construire un Édifice ;</li><li><b>DÉLIBÉRER</b> : manipuler votre main et la Frontière ;</li><li><b>POSER LES FONDATIONS</b> : réserver un Édifice pour plus tard.</li></ol>\n<hr>\n<h2>Action 1 : ÉTENDRE</h2>\n<p><b>Poussez votre territoire vers la Frontière pour récolter des ressources.</b></p>\n<h3>Étape 1 : annoncez votre objectif</h3>\n<p>Choisissez la <b>position la plus éloignée</b> que vous visez (de 1 à 5).</p>\n<p><b>Cet engagement est définitif.</b> Vous ne pouvez pas vous arrêter avant, ni revenir en arrière.</p>\n<p><i>Exemple : « J'étends jusqu'en position 4 ! »</i></p>\n<h3>Étape 2 : parcourez la Frontière</h3>\n<p>Parcourez les positions <b>de gauche à droite, de la position 1 jusqu'à votre objectif (inclus)</b>, en retournant les cartes cachées au fur et à mesure.</p>\n<ul><li>Les cartes en positions 1 et 2 sont déjà visibles : vous savez ce qui vous attend. Si l'une d'elles est une <b>Calamité</b>, elle compte comme toutes les autres : si votre objectif l'atteint, vous vous arrêtez sur elle. Visez avant elle pour l'éviter.</li><li><b>Si vous découvrez une Calamité : ARRÊTEZ-VOUS IMMÉDIATEMENT.</b> Ne retournez pas les cartes suivantes.</li><li>Si aucune Calamité n'apparaît jusqu'à votre objectif, l'Étendre est <b>réussi</b>. Toutes les cartes parcourues sont maintenant visibles [V12].</li></ul>\n<p><b>Exemple A (réussite) :</b></p>\n<pre>Frontière : [Armée] [Savoir] [?] [?] [?]\nVous annoncez la position 4.\n\nPosition 3 : [Commerce]  → continuez\nPosition 4 : [Brevet]     → objectif atteint, réussite !\n\nVous prenez : Armée, Savoir, Commerce, Brevet (4 cartes).</pre>\n<p><b>Exemple B (échec) :</b></p>\n<pre>Frontière : [Armée] [Savoir] [?] [?] [?]\nVous annoncez la position 5.\n\nPosition 3 : [Commerce]   → continuez\nPosition 4 : [CALAMITÉ]   → STOP !\n\nVous prenez seulement Armée, Savoir, Commerce, puis vous subissez la Calamité.\nLa position 5 reste face cachée.</pre>\n<h3>Étape 3 : résolution</h3>\n<p><b>Réussite (aucune Calamité) :</b></p>\n<ul><li>Ajoutez <b>toutes les cartes parcourues</b> à votre main.</li><li>Votre tour continue normalement.</li></ul>\n<p><b>Échec (Calamité rencontrée) :</b></p>\n<ul><li>Ajoutez <b>uniquement les cartes situées avant la Calamité</b> à votre main.</li><li>Résolvez immédiatement l'<b>effet de la Calamité</b> (voir « Les Calamités »).</li><li>La Calamité est défaussée après résolution (sauf mention contraire sur la carte).</li><li>Les cartes situées <b>après</b> la Calamité restent sur la Frontière.</li></ul>\n<p><b>Annulation :</b> certains Brevets (Paratonnerre, Soupape de Sécurité, Sismographe) annulent une Calamité que vous venez de subir. Dans ce cas, <b>votre Étendre reprend à la carte suivante</b> : vous poursuivez le parcours jusqu'à votre objectif et vous prenez aussi les cartes qui suivent la Calamité [V10].</p>\n<h3>Risque et récompense</h3>\n<table><thead><tr><th>Objectif</th><th>Cartes inconnues</th><th>Profil</th></tr></thead><tbody><tr><td>Positions 1–2</td><td>0</td><td>sûr, mais peu de cartes (sauf Calamité visible)</td></tr><tr><td>Position 3</td><td>1</td><td>risque faible</td></tr><tr><td>Position 4</td><td>2</td><td>risque moyen, bonne récompense</td></tr><tr><td>Position 5</td><td>3</td><td>risque élevé, récompense maximale</td></tr></tbody></table>\n<p><i>Conseil : retenez les cartes qui passent sur le dessus de la défausse pour estimer les chances de tomber sur une Calamité.</i></p>\n<hr>\n<h2>Action 2 : BÂTIR</h2>\n<p><b>Construisez un Édifice pour votre cité et gagnez du Rayonnement.</b></p>\n<h3>Étape 1 : choisissez un Édifice</h3>\n<p>Choisissez l'un des <b>Édifices visibles du Plan Directeur</b>. Vous devez pouvoir en payer le coût.</p>\n<p>Vous pouvez aussi choisir un Édifice sur lequel vous avez posé des fondations (voir « Poser les fondations ») ou, en payant un supplément, un Édifice dont un adversaire a posé les fondations.</p>\n<h3>Étape 2 : calculez le coût</h3>\n<p><b>Coût de base :</b> indiqué sur la carte (par exemple « 2A 1S 1P » : 2 cartes Armée, 1 Savoir, 1 Population).</p>\n<p><b>Ordre de calcul</b> [V5] :</p>\n<ol><li><b>Réductions</b> : certains Édifices réduisent le coût des Édifices que vous bâtissez (« Coût −1 Savoir » par exemple). Elles sont <b>cumulables</b>. Elles ne s'appliquent que si le Domaine concerné figure dans le coût. Le coût d'un Domaine <b>ne peut jamais descendre sous 0</b>.</li><li><b>Augmentations</b>, appliquées ensuite :</li><li><b>Primauté adverse</b> : si un adversaire détient la Primauté du Domaine de l'Édifice que vous bâtissez, vous payez <b>+1 carte de ce Domaine</b> ;</li><li><b>Calamités</b> (par exemple la Crue du Grand Fleuve : +1 carte Domaine au choix) ;</li><li><b>Fondations d'un adversaire</b> (voir plus loin).</li></ol>\n<p><b>Exemple :</b></p>\n<pre>Édifice choisi : la Grande Bibliothèque (Savoir).\nCoût de base : 4S 1A 1V.\n\nVous possédez :\n- la Halle des Manufactures (Coût −1 Commerce)\n- la Gare Centrale (Coût −1 Population)\n→ Aucune de ces réductions ne s'applique : il n'y a ni Commerce ni Population dans le coût.\n\nUn adversaire détient la Primauté du Savoir → +1S.\n\nCoût FINAL : 5S 1A 1V (7 cartes).</pre>\n<h3>Étape 3 : payez</h3>\n<p>Défaussez de votre main les cartes correspondant au coût. Les cartes <b>Vapeur</b> remplacent n'importe quelle carte Domaine.</p>\n<h3>Étape 4 : récupérez l'Édifice</h3>\n<ol><li><b>Placez l'Édifice devant vous</b>, face visible. Organisez vos Édifices par Domaine.</li><li><b>Votre Rayonnement augmente de la valeur imprimée de l'Édifice.</b> Vous ne prenez <b>pas</b> de jeton à la construction : la valeur imprimée de la carte suffit.</li><li><b>Activez le pouvoir :</b></li><li>« Immédiat » : résolvez-le maintenant ;</li><li>« Permanent » ou « Passif » : l'effet est actif dès maintenant ;</li><li>« Une fois par tour » : utilisable à partir de maintenant ;</li><li>« Fin de partie » : compté lors du décompte final.</li><li><b>Primautés</b> : appliquez les règles de la section suivante.</li></ol>\n<p><i>Exemple d'effet immédiat : vous bâtissez le Quartier d'Accueil des Colons (Immédiat : piochez 2 cartes). Piochez 2 cartes tout de suite. Si vous piochez une Calamité, elle se résout normalement</i> [D1].</p>\n<h3>Étape 5 : remplacement</h3>\n<p>Révélez un nouvel Édifice du paquet du <b>même niveau</b> que celui que vous venez de bâtir. Si le paquet est vide, il n'y a pas de remplacement : le Plan Directeur se réduit.</p>\n<h3>Les Primautés</h3>\n<p><b>Dominer un Domaine</b> vous donne de l'influence et ralentit vos adversaires.</p>\n<p><b>Comment obtenir une Primauté :</b></p>\n<ul><li>Bâtissez votre <b>premier Édifice</b> d'un Domaine alors que <b>personne</b> ne détient la Primauté de ce Domaine : vous prenez le jeton.</li><li>Si un adversaire la détient déjà, il vous faut <b>2 Édifices ou plus</b> de ce Domaine (cumul sur la partie) : dès que vous en bâtissez un qui porte votre total à 2 ou plus, vous prenez la Primauté à l'adversaire [V6].</li></ul>\n<p><b>Récence :</b> si plusieurs joueurs ont 2 Édifices ou plus d'un Domaine, la Primauté revient au <b>dernier à avoir bâti</b> un Édifice de ce Domaine. Un Gouverneur qui a 3 Édifices de Savoir peut donc se faire prendre la Primauté par un adversaire qui n'en a que 2 et qui bâtit après lui.</p>\n<p><b>Avantages du détenteur d'une Primauté :</b></p>\n<ul><li><b>Bonus de Rayonnement :</b> vous gagnez <b>+1 jeton de Rayonnement</b> chaque fois qu'un adversaire bâtit un Édifice de ce Domaine ;</li><li><b>Taxe :</b> tous les adversaires paient <b>+1 carte de ce Domaine</b> pour bâtir un Édifice de ce Domaine.</li></ul>\n<p><b>Ordre de résolution</b> [V6] : la taxe est calculée avant la construction, avec la Primauté telle qu'elle est ; le bonus est donné au détenteur <b>avant</b> tout transfert de la Primauté.</p>\n<p><b>Exemple complet :</b></p>\n<pre>Vous détenez la Primauté du Savoir.\n\nUn adversaire veut bâtir la Grande Bibliothèque (Savoir).\nCoût de base : 4S 1A 1V → il doit payer 5S 1A 1V (+1S à cause de votre Primauté).\nQuand il l'a bâtie, vous gagnez 1 jeton de Rayonnement.\nSi c'est son 2e Édifice de Savoir (ou plus), il vous prend la Primauté.</pre>\n<hr>\n<h2>Action 3 : DÉLIBÉRER</h2>\n<p><b>Manipulez votre main et la Frontière pour préparer vos prochains coups.</b></p>\n<p>Effectuez les trois étapes <b>dans cet ordre</b> :</p>\n<ol><li><b>Piochez 1 carte</b> dans la Pioche principale.</li><li><b>Défaussez 1 carte</b> de votre main (la carte piochée est un choix possible).</li><li><b>Retirez la carte en position 1</b> de la Frontière : défaussez-la. Les 4 cartes restantes glissent vers la gauche.</li></ol>\n<p><b>Délibérer n'est pas sans risque.</b> Si la carte piochée à l'étape 1 est une <b>Calamité</b>, vous la subissez comme n'importe quelle Calamité piochée hors d'un Étendre : elle se résout normalement, puis est défaussée [D1]. Elle tient lieu de carte piochée, et vous poursuivez aux étapes 2 et 3 [V3].</p>\n<p>La Frontière n'est <b>pas</b> reconstituée maintenant : elle le sera à la fin du tour.</p>\n<p><b>Exemple :</b></p>\n<pre>AVANT : Frontière [Armée] [Savoir] [?] [?] [?]   — votre main : 5 cartes\n\n1. Vous piochez 1 carte        → main : 6 cartes\n2. Vous défaussez 1 carte      → main : 5 cartes\n3. Vous retirez la position 1  → l'Armée est défaussée\n\nAPRÈS : Frontière [Savoir] [?] [?] [?]  (4 cartes, complétées en fin de tour)</pre>\n<p><b>Quand Délibérer :</b> cycler votre main pour chercher un Domaine précis, retirer une Calamité visible en position 1, retirer une carte que vous ne voulez pas offrir à vos adversaires, préparer la Frontière pour le tour suivant.</p>\n<hr>\n<h2>Action 4 : POSER LES FONDATIONS</h2>\n<p><b>Réservez un Édifice en payant une avance, pour sécuriser votre stratégie.</b></p>\n<h3>Étapes</h3>\n<ol><li><b>Choisissez un Édifice</b> visible du Plan Directeur sur lequel aucun adversaire n'a posé de fondations [V7].</li><li><b>Placez 1 ou 2 cartes Domaine</b> de votre main sur cet Édifice. Ces cartes servent d'<b>avance de paiement</b>. Les Vapeur ne peuvent pas être posées en fondations [V7].</li></ol>\n<p><i>Exemple : « La Citadelle d'Acier » (coût 4A 1C 1P). Vous posez 2 cartes Armée sur la carte.</i></p>\n<ol><li><b>À n'importe quel tour suivant</b>, vous pouvez <b>Bâtir</b> cet Édifice en ne payant que la <b>différence</b> entre le coût (calculé comme d'habitude) et les cartes déjà posées.</li></ol>\n<p><i>Exemple (suite) : au tour suivant, il reste 2A 1C 1P à payer. Vous les défaussez de votre main et vous bâtissez la Citadelle d'Acier. Les 2 cartes posées sont défaussées avec elles.</i></p>\n<p>Vous pouvez poser des fondations sur plusieurs Édifices et ajouter des cartes (1 ou 2 par action) à un Édifice que vous avez déjà commencé [V7].</p>\n<h3>Vol de fondations</h3>\n<p><b>Un adversaire peut s'emparer de l'Édifice que vous avez préparé</b> en le bâtissant avant vous. Il doit payer :</p>\n<ul><li>le <b>coût complet</b> de l'Édifice (calculé comme d'habitude) ;</li><li><b>plus 1 carte supplémentaire</b> de n'importe quel type.</li></ul>\n<p>Vos cartes posées sont alors <b>défaussées</b> : vous les perdez.</p>\n<p><i>Exemple : vous avez préparé la Citadelle d'Acier avec 2 cartes Armée. Un adversaire veut la voler : il paie 4A 1C 1P + 1 carte au choix. S'il paie, il bâtit l'Édifice. Vos 2 cartes sont défaussées.</i></p>\n<h3>Quand préparer</h3>\n<ul><li><b>Avantages :</b> sécuriser un Édifice puissant, étaler le paiement sur plusieurs tours, bluffer.</li><li><b>Risques :</b> immobiliser des cartes, se faire voler l'Édifice, limiter vos options.</li><li><b>Conseil :</b> préparez des Édifices coûteux dont vous êtes certain.</li></ul>\n<hr>\n<h2>Phase 3 : fin de tour</h2>\n<h3>Reconstitution de la Frontière</h3>\n<p><b>La Frontière doit toujours contenir 5 cartes</b> à la fin de chaque tour (sauf si un effet dit expressément le contraire : voir Planisphère Mécanique [V9]).</p>\n<ol><li><b>Glissez</b> les cartes restantes vers la gauche pour combler les trous. Les cartes cachées le restent.</li><li><b>Retournez</b> face visible toute carte cachée qui arrive en position 1 ou 2.</li><li><b>Complétez à 5 cartes</b> : piochez dans la Pioche principale ; les nouvelles cartes se placent aux positions libres les plus à droite. <b>Les positions 1 et 2 sont toujours visibles, les positions 3 à 5 toujours cachées.</b></li></ol>\n<p>La reconstitution <b>ne déclenche jamais de Calamité</b> : une Calamité qui arrive dans la Frontière y reste, comme une carte ordinaire [D1].</p>\n<p><b>Exemple complet :</b></p>\n<pre>DÉPART :       [Armée] [Savoir] [?A] [?B] [?C]\n                  1       2      3     4     5\n\nVous Étendez jusqu'en position 3, avec succès : vous prenez Armée, Savoir, ?A.\n\nRESTE :        [?B] [?C]\n                4     5\n\n1. Glissement :     [?B] [?C]  →  positions 1 et 2\n2. Retournement :   ?B = Commerce, ?C = Calamité (visibles)\n3. Complétion :     3 nouvelles cartes piochées, placées face cachée en positions 3, 4, 5.\n\nFINAL :        [Commerce] [Calamité] [?] [?] [?]\n                   1          2       3   4   5</pre>\n<h3>Vérification du seuil</h3>\n<p>Si votre <b>Rayonnement</b> (valeur imprimée de vos Édifices + vos jetons de Rayonnement) atteint <b>35 ou plus</b>, la fin de partie est déclenchée. Cette vérification n'est faite qu'à la fin de <b>votre propre tour</b>.</p>\n<p>Votre tour est terminé : le joueur à votre gauche commence le sien.</p>\n<hr>\n<h2>Les Brevets</h2>\n<p><b>Vous pouvez jouer un Brevet à n'importe quel moment de votre tour</b>, à une condition : pas pendant la résolution d'un autre effet. Les Brevets ne se jouent jamais pendant le tour d'un adversaire [V18].</p>\n<p><b>Un seul Brevet par fenêtre de jeu.</b> Les fenêtres sont :</p>\n<ol><li>début de tour (après la vérification de la main) ;</li><li>avant votre action ;</li><li>pendant votre action (si le Brevet le permet) ;</li><li>après votre action, avant la fin de tour.</li></ol>\n<p><b>Exceptions</b> [V18] :</p>\n<ul><li>le <b>Surpresseur</b> se joue juste après le Brevet qu'il double, dans la même fenêtre ;</li><li>les Brevets qui répondent à une Calamité (<b>Paratonnerre, Soupape de Sécurité, Sismographe</b>) se jouent <b>immédiatement</b> quand vous subissez la Calamité, même pendant la résolution d'un Étendre.</li></ul>\n<h3>Votre pile « Brevets déposés » [D2]</h3>\n<p>Quand vous jouez un Brevet, il va dans votre pile personnelle de <b>Brevets déposés</b>, face visible, devant vous. Cette pile est publique : tous peuvent la compter.</p>\n<ul><li>Le <b>Registre des Brevets</b> reste dans votre pile après avoir été joué.</li><li>Le <b>Sismographe</b> ne va pas dans votre pile : il est placé dans la Frontière.</li><li>La <b>Rétro-Ingénierie</b> prend un Brevet dans la pile de chaque adversaire (leur compteur baisse).</li><li>Les effets qui comptent « les Brevets de votre pile » (Arsenal des Brevets, Sirène d'Usine, Registre des Brevets) comptent le Brevet qui vient d'être joué.</li></ul>\n<p><b>Exemple :</b></p>\n<pre>Vous avez le Brevet « Paratonnerre ».\nVous Étendez et révélez une Calamité.\n→ Jouez immédiatement le Paratonnerre.\n→ La Calamité est annulée et placée au-dessus de la pioche.\n→ Votre Étendre reprend à la carte suivante.\n→ Le Paratonnerre rejoint votre pile de Brevets déposés.</pre>\n<hr>\n<h2>Les Calamités</h2>\n<p>Une Calamité est un événement négatif. Vous la <b>subissez</b> quand elle apparaît dans votre Étendre, ou quand vous la piochez.</p>\n<p><b>Résolution :</b></p>\n<ul><li>Appliquez son effet entièrement, dans l'ordre du texte.</li><li>« Défaussez N cartes » : vous choisissez dans votre main. Si vous avez moins de N cartes, défaussez-les toutes [V22].</li><li>Défaussez la Calamité après résolution (la <b>Crue du Grand Fleuve</b> reste devant vous jusqu'à votre prochain Édifice).</li></ul>\n<p><b>Calamité piochée hors d'un Étendre</b> (Délibérer, effets d'Édifices ou de Brevets qui font piocher, Calamité qui fait piocher) : elle se <b>résout normalement</b>, pour le joueur qui l'a piochée [D1]. Si elle est piochée pendant la résolution d'une autre Calamité, elle attend la fin de la résolution en cours, puis se résout [V4].</p>\n<p><b>Durée « jusqu'à votre prochain tour » :</b> cet effet prend fin <b>après la vérification de la main</b> de votre prochain tour [V8]. Il s'applique donc dès maintenant, pendant le tour en cours.</p>\n<p><i>Exemple : vous subissez le Sabotage pendant votre tour : votre limite de main est de 5 dès cet instant, y compris lors de la vérification de votre prochain tour.</i></p>\n<hr>\n<h2>Réquisition et Pillage</h2>\n<p><b>Réquisition</b></p>\n<ul><li>Le joueur ciblé <b>choisit</b> une carte de sa main et vous la donne. Il ne peut pas refuser.</li><li>Si sa main est vide, rien ne se passe [V22].</li></ul>\n<p><b>Pillage</b></p>\n<ul><li>Vous prenez une carte <b>au hasard</b> dans la main d'un adversaire [V14].</li><li>Plus agressif que la Réquisition : l'adversaire ne choisit pas.</li></ul>\n<hr>\n<h2>Fin de la partie</h2>\n<h3>Déclencheur</h3>\n<p><b>Dès qu'un Gouverneur atteint ou dépasse 35 points de Rayonnement à la fin de son tour</b>, la fin de partie est déclenchée. On compte, pour ce seuil : la <b>valeur imprimée de vos Édifices</b> + <b>vos jetons de Rayonnement</b>. Les bonus « Fin de partie » ne sont comptés qu'au décompte final.</p>\n<h3>Le dernier tour de table</h3>\n<p><b>On termine le tour de table en cours.</b> Tous les joueurs doivent avoir joué le même nombre de tours : les joueurs situés après celui qui a déclenché la fin continuent jusqu'au joueur placé à la droite du premier joueur.</p>\n<pre>4 joueurs : A, B, C, D (ordre du tour).\n\nTour 10 :\n- A : 30 Rayonnement\n- B : 33 Rayonnement\n- C : 36 Rayonnement   ← dépasse 35 à la fin de son tour !\n- D : 32 Rayonnement\n\nD joue son tour 10 (dernier tour de table), puis on passe au décompte final.</pre>\n<h3>Le décompte final</h3>\n<p><b>Score = valeur imprimée des Édifices + jetons de Rayonnement + bonus de fin de partie.</b></p>\n<ol><li><b>Valeur imprimée des Édifices</b> : additionnez la valeur de tous vos Édifices.</li><li><b>Jetons de Rayonnement</b> : tous vos jetons comptent. Il n'y a pas de plafond.</li><li><b>Bonus de fin de partie</b> : Édifices « Fin de partie », et Registre des Brevets.</li></ol>\n<p>Les effets de Calamité en cours (Panne Générale, Sabotage, Crue du Grand Fleuve) sont ignorés pendant le décompte [V8].</p>\n<p><b>Exemple de décompte :</b></p>\n<pre>Gouverneur A :\n- Édifices : Hôpital Public (5), Grande Caserne (11), Citadelle d'Acier (17) = 33\n- Jetons de Rayonnement : 2\n  → fin de tour : 33 + 2 = 35, la fin de partie est déclenchée.\n\nDécompte final :\n- Citadelle d'Acier : +2 par type de Domaine différent en main.\n  Main : Armée, Savoir, Commerce (3 types, plus 1 Vapeur qui ne compte pas) = +6\n- Registre des Brevets : +1 par Brevet de la pile (2 Brevets, dont le Registre) = +2\n\nTOTAL : 33 + 2 + 6 + 2 = 43 Rayonnement.</pre>\n<h3>Le vainqueur</h3>\n<p><b>Le joueur au score le plus élevé gagne et sa cité devient la cité prépondérante du continent.</b></p>\n<p><b>Égalité :</b> celui qui a bâti l'Édifice de plus grande valeur imprimée l'emporte. Si l'égalité persiste, les ex æquo partagent la victoire.</p>\n<hr>\n<h2>Lexique et clarifications</h2>\n<h3>Types de pouvoirs d'Édifices</h3>\n<ul><li><b>PERMANENT</b> : l'effet s'applique en continu. <i>Exemple : « Votre limite de main est de 9 cartes. »</i></li><li><b>UNE FOIS PAR TOUR</b> : utilisable une fois durant chacun de vos tours, quand vous le décidez, aux mêmes moments que les Brevets [V18]. <i>Exemple : « Défaussez 2 cartes Domaine identiques pour piocher 1 carte. »</i></li><li><b>IMMÉDIAT</b> : se résout uniquement au moment où vous bâtissez l'Édifice. <i>Exemple : « À la construction, piochez 2 cartes. »</i></li><li><b>PASSIF</b> : se déclenche automatiquement quand une condition est remplie ; peut se déclencher plusieurs fois par tour. <i>Exemple : « Quand un adversaire subit une Réquisition, gagnez 1 Rayonnement. »</i></li><li><b>FIN DE PARTIE</b> : calculé lors du décompte final. <i>Exemple : « +2 Rayonnement par Édifice de niveau III construit. »</i></li></ul>\n<h3>Termes importants</h3>\n<ul><li><b>Rayonnement</b> : le score de votre cité. Il vient de la valeur imprimée de vos Édifices, de vos jetons, et des bonus de fin de partie (comptés seulement au décompte final).</li><li><b>Plan Directeur</b> : les Édifices disponibles, visibles de tous, plus les paquets des trois niveaux.</li><li><b>La Frontière</b> : la ligne de 5 cartes à parcourir avec l'action Étendre.</li><li><b>Édifice</b> : grande réalisation de votre cité (caserne, hôpital, bibliothèque…).</li><li><b>Brevet</b> : invention puissante, usage unique. <i>Exemple : le Paratonnerre.</i></li><li><b>Calamité</b> : événement négatif (inondation, panne, révolte, épidémie…).</li><li><b>Primauté</b> : influence sur un Domaine, détenue par le dernier à y avoir bâti (avec 2 Édifices ou plus).</li><li><b>Réquisition</b> : le joueur ciblé choisit une carte de sa main et vous la donne.</li><li><b>Pillage</b> : vous prenez une carte au hasard dans la main d'un adversaire.</li><li><b>Subir</b> : une Calamité est « subie » par le joueur qui doit la résoudre.</li><li><b>Sous la pioche</b> : tout en bas de la pioche. <b>Au-dessus de la pioche</b> : sur le dessus.</li><li><b>Étendre réussi</b> : un Étendre dont vous avez parcouru toutes les positions jusqu'à l'objectif annoncé, sans interruption définitive par une Calamité [V12].</li></ul>\n<hr>\n<h2>Questions fréquentes</h2>\n<h3>Général</h3>\n<p><b>Puis-je regarder la défausse ?</b> Seulement la carte du dessus. Le reste n'est consultable que par le joueur dont un Édifice ou un Brevet l'y autorise, en privé [D3].</p>\n<p><b>Puis-je bâtir plusieurs Édifices en un tour ?</b> Non. Une seule action par tour (sauf pouvoir spécial : La Ruche Industrielle).</p>\n<p><b>Les cartes Vapeur comptent-elles pour les effets ?</b> Elles remplacent n'importe quelle carte Domaine pour <b>payer un coût</b>. Elles ne comptent pas comme un « type » de Domaine pour les effets.</p>\n<p><b>À quel moment le seuil de 35 est-il vérifié ?</b> À la fin de <b>votre propre tour</b>. Vous pouvez dépasser 35 pendant le tour d'un adversaire (par exemple grâce à une Primauté) sans déclencher la fin tant que ce n'est pas la fin de votre tour.</p>\n<h3>La Frontière</h3>\n<p><b>Si je vise la position 5 et qu'il y a une Calamité en position 3, est-ce que je prends la position 3 ?</b> Non. Vous prenez uniquement les positions 1 et 2 (avant la Calamité). La Calamité est défaussée après résolution. Les positions 4 et 5 restent en place.</p>\n<p><b>Puis-je m'arrêter avant l'objectif annoncé ?</b> Non. L'engagement est définitif.</p>\n<p><b>Que se passe-t-il si je révèle deux Calamités ?</b> Impossible : vous vous arrêtez à la première.</p>\n<p><b>Y a-t-il des Calamités dans la Frontière dès le début ?</b> Oui : la Frontière est tirée de la pioche telle quelle. C'est une partie du jeu.</p>\n<h3>Édifices</h3>\n<p><b>Puis-je bâtir un Édifice préparé par un adversaire ?</b> Oui, en payant le coût complet + 1 carte au choix. Il perd les cartes posées.</p>\n<p><b>Les réductions de coût sont-elles cumulables ?</b> Oui. Deux Édifices qui réduisent le Savoir donnent −2S.</p>\n<p><b>Un coût peut-il descendre sous 0 ?</b> Non. Minimum 0 par Domaine.</p>\n<p><b>Les Primautés sont-elles désactivées par la Panne Générale ?</b> Non : seuls les pouvoirs des Édifices sont désactivés [V8].</p>\n<h3>Primautés</h3>\n<p><b>Si deux joueurs ont chacun 2 Édifices d'Armée, qui détient la Primauté ?</b> Celui qui a bâti le dernier Édifice d'Armée.</p>\n<p><b>Un joueur avec 3 Édifices de Savoir peut-il se faire prendre la Primauté par un joueur qui en a 2 ?</b> Oui : dès qu'un joueur porte son total à 2 ou plus en bâtissant, il prend la Primauté. Elle revient donc au dernier à avoir bâti [V6].</p>\n<h3>Calamités</h3>\n<p><b>Puis-je utiliser un Brevet pour annuler une Calamité ?</b> Oui, si le Brevet le permet explicitement (Paratonnerre, Soupape de Sécurité, Sismographe).</p>\n<p><b>Les effets « jusqu'à votre prochain tour » s'appliquent-ils au tour en cours ?</b> Oui, immédiatement [V8].</p>\n<h3>Brevets</h3>\n<p><b>Puis-je jouer plusieurs Brevets en un tour ?</b> Oui, mais pas dans la même fenêtre de jeu (sauf le Surpresseur) [V18].</p>\n<p><b>Un Brevet peut-il être volé ?</b> Une fois joué, il est dans votre pile de Brevets déposés. La Rétro-Ingénierie peut y prendre un Brevet [D2].</p>\n<hr>\n<h2>Conseils stratégiques</h2>\n<h3>Pour les débutants</h3>\n<ol><li><b>Équilibrez vos Domaines.</b> Ne vous spécialisez pas trop tôt ; gardez des options.</li><li><b>Surveillez la Frontière.</b> Retenez les Calamités passées par la défausse ; évaluez le risque avant d'Étendre.</li><li><b>Visez une Primauté.</b> Le bonus de Rayonnement s'accumule vite et la taxe ralentit vos adversaires.</li><li><b>Délibérez avec prudence.</b> Délibérer retire une carte dangereuse de la Frontière, mais la pioche peut contenir une Calamité.</li></ol>\n<h3>Pour les joueurs avancés</h3>\n<ol><li><b>Timing des Brevets.</b> Gardez les Brevets défensifs (annulation de Calamité) pour les moments critiques ; jouez tôt les Brevets de pioche.</li><li><b>Vol de fondations.</b> Observez ce que préparent vos adversaires ; volez les Édifices puissants si vous pouvez payer le supplément.</li><li><b>Combos d'Édifices.</b> Des réductions de coût associées à des Édifices coûteux ; des Édifices passifs qui produisent du Rayonnement.</li><li><b>Contrôle du tempo.</b> En avance : ralentissez (Délibérer, petits Édifices). En retard : prenez des risques (Étendre loin, Édifices chers).</li><li><b>Gestion des Primautés.</b> Ne laissez pas un adversaire dominer plusieurs Domaines.</li></ol>\n<hr>\n<h2>Variantes et règles optionnelles</h2>\n<h3>Variante : départ équilibré</h3>\n<p>Au lieu de piocher 3 cartes, chaque joueur reçoit <b>1 carte Domaine de chaque type</b> (5 cartes), puis pioche 1 carte supplémentaire. Si cette carte est une Calamité, la règle de la main de départ s'applique (remise dans la pioche, remélange, nouvelle pioche). <i>Effet : parties moins dépendantes du hasard initial.</i></p>\n<h3>Variante : la Frontière longue</h3>\n<p>Utilisez <b>7 cartes</b> pour la Frontière au lieu de 5 : positions 1 à 3 visibles, positions 4 à 7 cachées. La reconstitution complète à 7. <i>Effet : plus de risque, plus de récompense, parties plus rapides.</i></p>\n<h3>Retirés de la v1.1 (à réécrire) [V23]</h3>\n<ul><li><b>Mode solo</b> : deux objectifs incompatibles (« 50 points en moins de 15 tours » et « score = points × tours restants »), et des effets (Réquisition, Pillage, Pillards de la Frontière) sans objet sans adversaire.</li><li><b>Variante « Primautés dynamiques »</b> (égalité exacte d'Édifices) : décrite comme rendant les batailles plus fréquentes alors qu'elle les rend plus rares, et incompatible avec la règle de récence.</li></ul>\n<hr>\n<h2>Points à valider</h2>\n<p><i>À valider ou refuser. Chaque ligne donne la lecture retenue dans ce livret et l'origine du doute.</i></p>\n<h3>Choix délégués (présentés précédemment)</h3>\n<table><thead><tr><th>Réf.</th><th>Sujet</th><th>Lecture retenue</th></tr></thead><tbody><tr><td><b>D1</b></td><td>Calamité piochée hors Étendre</td><td>Elle se résout normalement. Délibérer n'est pas sans risque. La reconstitution de la Frontière ne déclenche jamais de Calamité.</td></tr><tr><td><b>D2</b></td><td>Pile personnelle de Brevets</td><td>Chaque joueur a une pile publique « Brevets déposés ». Le Registre y reste et se compte ; la Rétro-Ingénierie prend un Brevet à chaque adversaire ; le Sismographe est placé dans la Frontière, hors pile.</td></tr><tr><td><b>D3</b></td><td>Consultation de la défausse</td><td>Seule la carte du dessus est visible de tous. Archives Centrales, Carnet de l'Ingénieur et Faubourg des Pionniers permettent à leur propriétaire de consulter la défausse en privé, sans en changer l'ordre.</td></tr><tr><td><b>D4</b></td><td>Codes de domaine</td><td>A, S, C, V, P ; joker : Vapeur.</td></tr></tbody></table>\n<h3>Choix ajoutés dans cette version</h3>\n<table><thead><tr><th>Réf.</th><th>Sujet</th><th>Lecture retenue</th><th>Origine du doute</th></tr></thead><tbody><tr><td><b>V1</b></td><td>Nombre de joueurs et durée</td><td>2 à 6 joueurs (6 cités). Durée non indiquée.</td><td>Le livret d'origine ne donne ni l'un ni l'autre.</td></tr><tr><td><b>V2</b></td><td>Pioche vide</td><td>On mélange la défausse pour former une nouvelle pioche.</td><td>Règle absente de l'original.</td></tr><tr><td><b>V3</b></td><td>Délibérer et Calamité</td><td>La Calamité piochée à l'étape 1 tient lieu de carte piochée ; on poursuit aux étapes 2 et 3.</td><td>Conséquence de D1, à confirmer.</td></tr><tr><td><b>V4</b></td><td>Calamité piochée pendant une autre Calamité</td><td>Elle attend la fin de la résolution en cours, puis se résout.</td><td>Cas non prévu (Ruée vers la Frontière, Serment d'Unité…).</td></tr><tr><td><b>V5</b></td><td>Ordre de calcul du coût</td><td>Réductions d'abord (plancher à 0 par Domaine), puis augmentations (Primauté, Calamité, fondations adverses).</td><td>L'original ne donne pas l'ordre.</td></tr><tr><td><b>V6</b></td><td>Primautés : prise et ordre</td><td>Premier Édifice d'un Domaine déjà détenu par un adversaire : on ne la prend pas ; à partir de 2 Édifices, on la prend en bâtissant. Le bonus de +1 est donné au détenteur <b>avant</b> le transfert.</td><td>Le livret ne couvre pas le premier Édifice face à un détenteur, ni l'ordre taxe / bonus / transfert.</td></tr><tr><td><b>V7</b></td><td>Poser les fondations</td><td>Cartes Domaine seulement (pas de Vapeur) ; plusieurs Édifices possibles ; on peut ajouter des cartes à un Édifice commencé ; un Édifice a au plus un Gouverneur qui y a posé des fondations.</td><td>Le livret ne dit rien de ces cas.</td></tr><tr><td><b>V8</b></td><td>Durée des effets de Calamité</td><td>« Jusqu'à votre prochain tour » = jusqu'à la fin de la vérification de main de votre prochain tour. La Panne Générale ne touche pas les Primautés. Les effets en cours sont ignorés au décompte final.</td><td>Sans cette lecture, le Sabotage n'aurait jamais d'effet (la limite n'est vérifiée qu'au début du tour).</td></tr><tr><td><b>V9</b></td><td>Planisphère Mécanique</td><td>La Frontière n'est pas reconstituée à la fin de ce tour : elle reste à 4 cartes pour le joueur suivant (qui peut viser jusqu'à la position 4 au plus), puis est complétée normalement à la fin de son tour. La carte prise est choisie parmi les cartes visibles (positions 1-2).</td><td>Contradiction entre la carte et la règle des 5 cartes.</td></tr><tr><td><b>V10</b></td><td>Sismographe et reprise de l'Étendre</td><td>Le Brevet est placé à la place de la Calamité, reste dans la Frontière (vous ne le prenez pas) ; votre Étendre reprend à la carte suivante et vous prenez les cartes situées après.</td><td>La carte d'origine ne parlait pas de reprise ; le Brevet « sur la Frontière » reste ambigu.</td></tr><tr><td><b>V11</b></td><td>La Ville-Nouvelle</td><td>Après un Étendre réussi, faites glisser les cartes restantes, retournez celles qui arrivent en positions 1-2, puis prenez 1 carte Domaine visible.</td><td>« Une Vertu visible supplémentaire » : la Frontière n'est visible qu'en positions 1-2.</td></tr><tr><td><b>V12</b></td><td>« Étendre réussi »</td><td>Un Étendre dont vous avez parcouru toutes les positions jusqu'à l'objectif, y compris après annulation d'une Calamité.</td><td>Utilisé par le Faubourg des Pionniers et la Ville-Nouvelle ; non défini.</td></tr><tr><td><b>V13</b></td><td>Palais de Justice</td><td>Le Gouverneur qui vous cible défausse 1 carte Domaine supplémentaire de sa main ; s'il n'en a pas, il ne peut pas vous cibler. Un effet de Calamité ne compte pas comme un ciblage.</td><td>« Payer 1 Vertu supplémentaire » : à qui, et si l'on ne peut pas payer ?</td></tr><tr><td><b>V14</b></td><td>Pillage et Hôtel des Douanes</td><td>Le Pillage prend « une carte » au hasard (pas seulement une carte Domaine).</td><td>Le lexique dit « une carte », l'Édit Impérial disait « une Vertu ».</td></tr><tr><td><b>V15</b></td><td>Observatoire</td><td>La Calamité renvoyée va <b>sous</b> la pioche, avant de repiocher.</td><td>L'original dit « dans la pioche » sans préciser.</td></tr><tr><td><b>V16</b></td><td>La Grande Banque</td><td>−1 carte d'un Domaine de votre choix, par Édifice bâti.</td><td>« −1 de n'importe quelle Vertu » est ambigu.</td></tr><tr><td><b>V17</b></td><td>Bureau d'Urbanisme</td><td>Vous choisissez la position (visible ou cachée, sans la regarder) ; la carte va sous la pioche.</td><td>Le livret ne précise pas si la carte peut être cachée.</td></tr><tr><td><b>V18</b></td><td>Fenêtres de jeu</td><td>Les pouvoirs « une fois par tour » utilisent les mêmes fenêtres que les Brevets ; le Surpresseur et les Brevets de réaction (Paratonnerre, Soupape, Sismographe) font exception ; aucun Brevet pendant le tour d'un adversaire.</td><td>Le livret d'origine disait « à n'importe quel moment de votre tour » sans traiter la réaction à une Calamité.</td></tr><tr><td><b>V19</b></td><td>Chaudière Haute Pression</td><td>Un Domaine utilisé compte double : <b>toutes</b> les cartes de ce Domaine payées comptent pour 2. (La Bourse, elle, double une seule carte Commerce.)</td><td>« Une des Vertus » : domaine entier ou carte unique ?</td></tr><tr><td><b>V20</b></td><td>Doublon d'effets</td><td>Archives Centrales (Édifice) et Carnet de l'Ingénieur (Brevet) ont le même effet : conservés.</td><td>Hérité de l'original.</td></tr><tr><td><b>V21</b></td><td>Pillards de la Frontière</td><td>Effet conservé : un autre Gouverneur, de votre choix, vous donne une carte (Réquisition).</td><td>Logique étrange (la victime reçoit une carte).</td></tr><tr><td><b>V22</b></td><td>Cas limites</td><td>Main vide : Réquisition et Pillage sans effet. Moins de cartes que demandé : on défausse tout. Limite de main : la plus haute des valeurs d'Édifices ; le Sabotage (5) prime tant qu'il dure.</td><td>Cas non prévus.</td></tr><tr><td><b>V23</b></td><td>Retraits et corrections</td><td>Mode solo suspendu ; variante « Primautés dynamiques » retirée ; l'exemple à 61 points est remplacé (il était impossible en jeu normal) ; la correction en cours de FAQ sur les Primautés est intégrée à la règle.</td><td>Contradictions de l'original.</td></tr></tbody></table>\n<h3>À surveiller en test (aucune règle modifiée)</h3>\n<ul><li><b>La Ruche Industrielle</b> (niveau III, Population) : une action Étendre ou Délibérer supplémentaire à chaque tour double le tempo ; carte à tester en premier.</li><li><b>Les Grands Magasins</b> : le lien thématique entre Commerce et réduction du coût Civisme est faible.</li><li><b>Limite de main et Édifices de niveau III</b> : un coût de 6 cartes plus une taxe de Primauté ou la Crue du Grand Fleuve peut dépasser la limite de 7 et rendre l'Édifice impayable sans Édifice de main plus grande.</li><li><b>Étendre en position 5</b> domine les autres objectifs dans l'analyse de valeur espérée (à confirmer en partie).</li><li><b>Brevets d'annulation</b> : 3 Brevets sur 12 annulent une Calamité ; leur densité pèse sur le risque réel de l'Étendre.</li></ul>\n<hr>\n<h2>Journal des changements depuis TIANXIA v1.0</h2>\n<ul><li><b>Thème et vocabulaire</b> : Seigneur → Gouverneur ; Vertus → cartes Domaine ; Harmonie → Vapeur ; Héritages → Édifices ; Panthéon → Plan Directeur ; Mandats → Primautés ; Vassalité → Réquisition ; Prestige → Rayonnement ; Campagnes → la Frontière ; Trésors Impériaux → Brevets ; Calamités du Ciel → Calamités du Continent.</li><li><b>Verbes</b> : Avancer → Étendre ; Accomplir → Bâtir ; Méditer → Délibérer ; Préparer → Poser les fondations.</li><li><b>Rayonnement</b> : la valeur imprimée des Édifices suffit ; plus de jetons à la construction ni de plafond de 5 jetons. Les jetons ne viennent que d'effets (Primautés, Fort de la Frontière, Grande Caserne, Tour de Veille). Seuil de 35 : valeurs imprimées + jetons, bonus de fin de partie exclus.</li><li><b>Primautés</b> : règle de récence (le dernier à avoir bâti détient la Primauté, avec 2 Édifices ou plus) ; la correction laissée dans la FAQ est supprimée.</li><li><b>Calamités</b> : une Calamité visible en positions 1-2 est un obstacle ; l'annulation laisse reprendre l'Étendre ; cibles de la Révolte Ouvrière et des Pillards précisées ; en cas de cartes insuffisantes, on défausse tout.</li><li><b>Délibérer</b> : n'est plus « sans risque » (D1).</li><li><b>Brevets</b> : pile personnelle de Brevets déposés (D2) ; Registre des Brevets se compte lui-même.</li><li><b>Défausse</b> : seule la carte du dessus est visible ; consultation privée par effet (D3).</li><li><b>Exemples</b> : exemple de reconstitution de la Frontière réécrit ; exemple de décompte à 61 points remplacé par un exemple jouable (43 Rayonnement).</li><li><b>Ajouts</b> : nombre de joueurs, pioche vide, ordre de calcul du coût, fenêtres de jeu, durée des effets de Calamité.</li></ul>";</script>
+<script>// Iron Bloom : moteur de règles pur (sans DOM), utilisable dans le navigateur et sous Node.
+// État unique sérialisable (JSON). Toutes les actions passent par apply(S, joueur, action).
+// Règles : docs/sources/livret-v1.1.md et docs/sources/cartes-v1.1.md (le livret fait foi) ; interprétations : docs/decisions.md.
+// Les effets sont résolus par une file de tâches (S.pile) ; une décision attendue est posée dans S.attente.
+"use strict";
+(function (racine) {
+  const VERSION = "0.0.1";
+  const SEUIL = 35, MAIN_DEPART = 3, LIMITE_BASE = 7, FRONTIERE = 5;
+  const DOMAINES = ["A", "S", "C", "V", "P"];
+  const DOM = {
+    A: { nom: "Armée", sym: "⚔", coul: "#9C4A2F" },
+    S: { nom: "Savoir", sym: "◈", coul: "#3E8E86" },
+    C: { nom: "Commerce", sym: "◯", coul: "#B8913A" },
+    V: { nom: "Civisme", sym: "⚖", coul: "#6B4A7A" },
+    P: { nom: "Population", sym: "⌂", coul: "#5E8A4A" },
+    X: { nom: "Vapeur", sym: "✦", coul: "#D9D2C0" },
+  };
+
+  // ------------------------------------------------------------------ hasard à graine (mulberry32), état dans S.graine
+  function alea(S) {
+    let t = (S.graine = (S.graine + 0x6D2B79F5) | 0);
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+  function melanger(S, a) { for (let i = a.length - 1; i > 0; i--) { const k = Math.floor(alea(S) * (i + 1)); [a[i], a[k]] = [a[k], a[i]]; } return a; }
+
+  // ------------------------------------------------------------------ cartes (texte repris de docs/sources/cartes-v1.1.md ; un test vérifie la concordance)
+  const CALAMITES = {
+    "CL-01": { nom: "La Crue du Grand Fleuve", txt: "Placez cette carte devant vous. Défaussez 3 cartes. Le coût de votre prochain Édifice est augmenté de 1 carte Domaine au choix. Défaussez cette carte après avoir bâti." },
+    "CL-02": { nom: "La Panne Générale", txt: "Jusqu'à votre prochain tour, les pouvoirs de tous les Édifices (les vôtres aussi) sont désactivés. Défaussez 3 cartes." },
+    "CL-03": { nom: "La Pluie de Météorites", txt: "Défaussez 3 cartes." },
+    "CL-04": { nom: "La Révolte Ouvrière", txt: "Donnez une carte Domaine de votre main au Gouverneur ayant le moins de Rayonnement (autre que vous ; en cas d'égalité, vous choisissez). Défaussez 1 carte." },
+    "CL-05": { nom: "Le Sabotage", txt: "Jusqu'à votre prochain tour, votre limite de main est de 5 cartes. Défaussez 3 cartes." },
+    "CL-06": { nom: "Les Pillards de la Frontière", txt: "Un autre Gouverneur, de votre choix, doit vous payer une Réquisition. Défaussez 4 cartes." },
+    "CL-07": { nom: "La Ruée vers la Frontière", txt: "Chaque joueur (vous compris) pioche 1 carte. Puis défaussez 4 cartes." },
+    "CL-08": { nom: "L'Épidémie", txt: "Chaque Gouverneur (vous compris) défausse 1 carte de sa main. Puis défaussez 3 cartes." },
+    "CL-09": { nom: "Le Marché Noir", txt: "Chaque joueur choisit une carte de sa main et la passe, face cachée, à son voisin de gauche. Défaussez 3 cartes." },
+  };
+  const BREVETS = {
+    "BR-01": { nom: "La Chaudière Haute Pression", fen: "Pendant votre action (Bâtir)", txt: "Jouez en bâtissant un Édifice. Un des Domaines que vous utilisez compte double : toutes les cartes de ce Domaine que vous payez comptent pour 2." },
+    "BR-02": { nom: "Le Paratonnerre", fen: "Réaction (Calamité subie)", txt: "Annulez 1 Calamité que vous venez de subir et placez-la au-dessus de la pioche. Votre Étendre en cours reprend à la carte suivante." },
+    "BR-03": { nom: "Le Planisphère Mécanique", fen: "Toute fenêtre", txt: "Prenez 1 carte Domaine visible de la Frontière (positions 1-2) et ajoutez-la à votre main. La Frontière n'est pas reconstituée à la fin de ce tour." },
+    "BR-04": { nom: "La Sirène d'Usine", fen: "Toute fenêtre", txt: "Piochez autant de cartes que de Brevets dans votre pile de Brevets déposés (celui-ci compris), puis défaussez 2 cartes." },
+    "BR-05": { nom: "Le Télescope à Vapeur", fen: "Début de tour", txt: "Jouez au début de votre tour. Regardez secrètement toutes les cartes face cachée de la Frontière." },
+    "BR-06": { nom: "Le Sismographe", fen: "Réaction (Calamité subie)", txt: "Lorsque vous subissez une Calamité, défaussez-la et remplacez-la par ce Brevet dans la Frontière. Votre Étendre reprend à la carte suivante (vous ne prenez pas ce Brevet)." },
+    "BR-07": { nom: "Le Carnet de l'Ingénieur", fen: "Toute fenêtre", txt: "Échangez 1 carte de votre main avec 1 carte Domaine de la défausse (consultation privée)." },
+    "BR-08": { nom: "La Soupape de Sécurité", fen: "Réaction (Calamité subie)", txt: "Jouez lorsque vous subissez une Calamité. Annulez son effet et placez la Calamité sous la pioche. Votre Étendre reprend à la carte suivante." },
+    "BR-09": { nom: "La Rétro-Ingénierie", fen: "Toute fenêtre", txt: "Prenez 1 Brevet de votre choix dans la pile de Brevets déposés de chacun des autres Gouverneurs et ajoutez-les à votre main." },
+    "BR-10": { nom: "Le Surpresseur", fen: "Juste après un autre Brevet", txt: "Doublez l'effet d'un Brevet que vous venez de jouer." },
+    "BR-11": { nom: "L'Ordre de Réquisition", fen: "Toute fenêtre", txt: "Défaussez 1 carte Domaine de votre main pour exiger une Réquisition d'un Gouverneur." },
+    "BR-12": { nom: "Le Registre des Brevets", fen: "Toute fenêtre", txt: "Reste dans votre pile de Brevets déposés après avoir été joué. Fin de partie : +1 Rayonnement par Brevet de votre pile (celui-ci compris)." },
+  };
+  const EDIFICES = {
+    "ED-01": { nom: "Fort de la Frontière", d: "A", n: 1, r: 6, cout: "2A 1S 1P", type: "passif", txt: "Au début de votre tour, gagnez 1 jeton de Rayonnement." },
+    "ED-02": { nom: "Arsenal des Brevets", d: "A", n: 1, r: 7, cout: "3A 1V", type: "fin", txt: "Gagnez +1 Rayonnement par Brevet de votre pile de Brevets déposés." },
+    "ED-03": { nom: "Bureau des Cartographes", d: "S", n: 1, r: 4, cout: "2S 1C", type: "tour", txt: "Regardez une carte face cachée de la Frontière." },
+    "ED-04": { nom: "Observatoire", d: "S", n: 1, r: 5, cout: "2S 1P 1V", type: "passif", txt: "Si vous piochez une Calamité, vous pouvez la placer sous la pioche, puis piocher de nouveau." },
+    "ED-05": { nom: "Halle des Manufactures", d: "C", n: 1, r: 4, cout: "2C 1S", type: "permanent", txt: "Coût des Édifices −1 Commerce (C)." },
+    "ED-06": { nom: "Gare Centrale", d: "C", n: 1, r: 5, cout: "2C 1P 1A", type: "permanent", txt: "Coût des Édifices −1 Population (P)." },
+    "ED-07": { nom: "Hôtel des Contributions", d: "V", n: 1, r: 5, cout: "2V 1S 1C", type: "immediat", txt: "À la construction : exigez une Réquisition d'un Gouverneur." },
+    "ED-08": { nom: "Palais de Justice", d: "V", n: 1, r: 6, cout: "3V 1P", type: "passif", txt: "Si un adversaire vous cible (Réquisition ou Pillage), il doit défausser 1 carte Domaine supplémentaire de sa main ; s'il n'en a pas, il ne peut pas vous cibler." },
+    "ED-09": { nom: "Quartier d'Accueil des Colons", d: "P", n: 1, r: 4, cout: "2P 1C", type: "immediat", txt: "À la construction, piochez 2 cartes." },
+    "ED-10": { nom: "Hôpital Public", d: "P", n: 1, r: 5, cout: "2P 1A 1S", type: "immediat", txt: "À la construction, chaque joueur (vous compris) pioche 1 carte." },
+    "ED-11": { nom: "Grande Caserne", d: "A", n: 2, r: 11, cout: "3A 1C 1V", type: "passif", txt: "Quand un adversaire subit une Réquisition, gagnez 1 jeton de Rayonnement." },
+    "ED-12": { nom: "Arc des Pionniers", d: "A", n: 2, r: 12, cout: "2A 2S 1C", type: "fin", txt: "+2 Rayonnement par Édifice de niveau III que vous avez bâti." },
+    "ED-13": { nom: "Académie des Sciences", d: "S", n: 2, r: 10, cout: "3S 1A 1C", type: "tour", txt: "Défaussez 2 cartes Domaine identiques pour piocher 1 carte." },
+    "ED-14": { nom: "Conseil des Ingénieurs", d: "S", n: 2, r: 11, cout: "2S 2V 1A", type: "permanent", txt: "Quand vous Délibérez, piochez 2 cartes avant de défausser (au lieu de 1)." },
+    "ED-15": { nom: "Grands Magasins", d: "C", n: 2, r: 9, cout: "3C 1P 1A", type: "permanent", txt: "Coût des Édifices −1 Civisme (V)." },
+    "ED-16": { nom: "La Bourse", d: "C", n: 2, r: 10, cout: "3C 1S 1V", type: "passif", txt: "Une carte Commerce dépensée pour bâtir un Édifice compte double." },
+    "ED-17": { nom: "Palais du Gouverneur", d: "V", n: 2, r: 10, cout: "3V 1A 1S", type: "tour", txt: "Défaussez 1 carte Population ou Commerce pour exiger une Réquisition d'un Gouverneur." },
+    "ED-18": { nom: "Hôtel des Douanes", d: "V", n: 2, r: 11, cout: "2V 2C 1P", type: "immediat", txt: "À la construction : pillez une carte au hasard dans la main d'un Gouverneur." },
+    "ED-19": { nom: "Faubourg des Pionniers", d: "P", n: 2, r: 10, cout: "3P 1A 1C", type: "passif", txt: "Quand vous réussissez un Étendre en position 4 ou 5, prenez 1 Vapeur dans la défausse (consultation privée ; montrez la carte à la table)." },
+    "ED-20": { nom: "Cité-Jardin", d: "P", n: 2, r: 11, cout: "2P 2V 1S", type: "permanent", txt: "Votre limite de main est de 8 cartes." },
+    "ED-21": { nom: "Citadelle d'Acier", d: "A", n: 3, r: 17, cout: "4A 1C 1P", type: "fin", txt: "+2 Rayonnement par type de Domaine différent dans votre main (maximum +10). La Vapeur ne compte pas comme un type." },
+    "ED-22": { nom: "Tour de Veille", d: "A", n: 3, r: 18, cout: "3A 1S 1V 1P", type: "passif", txt: "Gagnez 1 jeton de Rayonnement chaque fois qu'un adversaire joue un Brevet." },
+    "ED-23": { nom: "Grande Bibliothèque", d: "S", n: 3, r: 15, cout: "4S 1A 1V", type: "permanent", txt: "Votre limite de main est de 9 cartes." },
+    "ED-24": { nom: "Archives Centrales", d: "S", n: 3, r: 16, cout: "3S 2C 1P", type: "tour", txt: "Échangez 1 carte de votre main avec 1 carte Domaine de la défausse (consultation privée)." },
+    "ED-25": { nom: "Galerie de Verre", d: "C", n: 3, r: 14, cout: "4C 1S 1A", type: "permanent", txt: "Coût des Édifices −1 Savoir (S) et −1 Armée (A)." },
+    "ED-26": { nom: "La Grande Banque", d: "C", n: 3, r: 15, cout: "3C 1A 1V 1P", type: "permanent", txt: "Coût de chaque Édifice −1 carte d'un Domaine de votre choix." },
+    "ED-27": { nom: "Parlement du Continent", d: "V", n: 3, r: 16, cout: "4V 1A 1S", type: "permanent", txt: "Quand vous exigez une Réquisition, le Gouverneur ciblé vous donne 2 cartes au lieu d'une." },
+    "ED-28": { nom: "Bureau d'Urbanisme", d: "V", n: 3, r: 17, cout: "3V 2A 1C", type: "tour", txt: "Mettez 1 carte de la Frontière sous la pioche (position au choix, visible ou cachée sans la regarder)." },
+    "ED-29": { nom: "La Ruche Industrielle", d: "P", n: 3, r: 15, cout: "4P 1C 1V", type: "permanent", txt: "Après votre action, effectuez une action Étendre ou Délibérer supplémentaire." },
+    "ED-30": { nom: "La Ville-Nouvelle", d: "P", n: 3, r: 16, cout: "3P 2A 1S", type: "permanent", txt: "Quand vous réussissez un Étendre, prenez 1 carte Domaine visible supplémentaire (après glissement de la Frontière)." },
+  };
+  const TYPES_POUVOIR = { passif: "Passif", fin: "Fin de partie", tour: "Une fois par tour", permanent: "Permanent", immediat: "Immédiat" };
+  const REVELES = { 1: 4, 2: 3, 3: 2 }; // Édifices visibles par niveau au Plan Directeur
+  const REDUCTIONS = { "ED-05": ["C"], "ED-06": ["P"], "ED-15": ["V"], "ED-25": ["S", "A"] };
+  const DOUBLABLES = ["BR-03", "BR-04", "BR-07", "BR-09", "BR-11"]; // Brevets que le Surpresseur peut doubler (docs/decisions.md)
+
+  const estDom = t => DOMAINES.includes(t);
+  const estCal = t => t.startsWith("CL-");
+  const estBre = t => t.startsWith("BR-");
+  const nomCarte = t => (estDom(t) || t === "X" ? DOM[t].nom : estCal(t) ? CALAMITES[t].nom : estBre(t) ? BREVETS[t].nom : t);
+  function parseCout(s) { const r = { A: 0, S: 0, C: 0, V: 0, P: 0 }; s.split(" ").forEach(x => { r[x.slice(-1)] += Number(x.slice(0, -1)); }); return r; }
+
+  // ------------------------------------------------------------------ outils d'état
+  const J = (S, j) => S.joueurs[j];
+  const nomJ = (S, j) => J(S, j).nom;
+  function log(S, txt, j) { S.journal.push({ txt, j: j === undefined ? null : j }); if (S.journal.length > 400) S.journal.splice(0, S.journal.length - 400); }
+  const panne = S => S.panne !== null;
+  // un pouvoir d'Édifice est actif s'il est bâti et que la Panne Générale ne court pas
+  const actifEd = (S, j, e) => !panne(S) && J(S, j).edifices.includes(e);
+  const possede = (S, j, e) => J(S, j).edifices.includes(e);
+  const autres = (S, j) => S.joueurs.map((p, k) => k).filter(k => k !== j);
+  const depuis = (S, j) => S.joueurs.map((p, k) => (j + k) % S.joueurs.length); // ordre du tour à partir de j
+  const imprime = (S, j) => J(S, j).edifices.reduce((s, e) => s + EDIFICES[e].r, 0);
+  const rayonnement = (S, j) => imprime(S, j) + J(S, j).jetons;
+  function limiteMain(S, j) {
+    if (J(S, j).sabotage) return 5;
+    let l = LIMITE_BASE;
+    if (actifEd(S, j, "ED-20")) l = Math.max(l, 8);
+    if (actifEd(S, j, "ED-23")) l = Math.max(l, 9);
+    return l;
+  }
+  function jeton(S, j, n, pourquoi) { J(S, j).jetons += n; log(S, `${nomJ(S, j)} gagne ${n} jeton${n > 1 ? "s" : ""} de Rayonnement (${pourquoi}).`, j); }
+  const carteMain = (S, j, id) => J(S, j).main.find(x => x.id === id);
+  function retirerMain(S, j, id) { const m = J(S, j).main, i = m.findIndex(x => x.id === id); return i < 0 ? null : m.splice(i, 1)[0]; }
+  function defausser(S, c) { S.defausse.push(c); if (estCal(c.t)) S.calDefaussees++; }
+
+  // pioche : dessus = fin du tableau ; pioche vide → on mélange la défausse (V2)
+  function tirer(S) {
+    if (!S.pioche.length && S.defausse.length) {
+      S.pioche = melanger(S, S.defausse.splice(0));
+      S.calDefaussees = 0;
+      log(S, "La pioche est vide : la défausse est mélangée pour former une nouvelle pioche.");
+    }
+    return S.pioche.pop() || null;
+  }
+
+  // ------------------------------------------------------------------ Frontière : 5 emplacements (null = vide) ; positions 1-2 visibles, 3-5 cachées
+  function compacter(S) {
+    const cartes = S.frontiere.filter(Boolean);
+    S.frontiere = Array.from({ length: FRONTIERE }, (_, i) => (cartes[i] ? { c: cartes[i].c, vis: i < 2 } : null));
+  }
+  function reconstituer(S) {
+    compacter(S);
+    for (let i = 0; i < FRONTIERE; i++) if (!S.frontiere[i]) { const c = tirer(S); if (c) S.frontiere[i] = { c, vis: i < 2 }; }
+  }
+  const derniereFrontiere = S => { let n = 0; S.frontiere.forEach((x, i) => { if (x) n = i + 1; }); return n; };
+
+  // ------------------------------------------------------------------ nouvelle partie
+  function nouvellePartie(cfg) {
+    const n = cfg.joueurs.length;
+    if (n < 2 || n > 6) throw new Error("2 à 6 joueurs");
+    const S = {
+      v: VERSION, graine: (cfg.graine === undefined ? Date.now() : cfg.graine) >>> 0, uid: 1, etape: "jeu",
+      joueurs: cfg.joueurs.map((p, j) => ({ nom: p.nom || "Gouverneur " + (j + 1), ia: !!p.ia, profil: p.profil || null, main: [], edifices: [], jetons: 0, brevets: [], crue: null, sabotage: false, connues: [] })),
+      pioche: [], defausse: [], frontiere: [], plan: { 1: [], 2: [], 3: [] }, paquets: { 1: [], 2: [], 3: [] },
+      primaute: { A: null, S: null, C: null, V: null, P: null }, panne: null, calDefaussees: 0,
+      premier: 0, actif: 0, tourNo: 1, phase: "debut", tour: null, pile: [], attente: null, enCal: 0, calAttente: [],
+      journal: [], finDeclenchee: null, scores: null, gagnants: null,
+    };
+    const neuve = t => ({ id: S.uid++, t });
+    // 1. Pioche principale : 50 Domaine, 6 Vapeur, 9 Calamités, 12 Brevets
+    DOMAINES.forEach(d => { for (let i = 0; i < 10; i++) S.pioche.push(neuve(d)); });
+    for (let i = 0; i < 6; i++) S.pioche.push(neuve("X"));
+    Object.keys(CALAMITES).forEach(t => S.pioche.push(neuve(t)));
+    Object.keys(BREVETS).forEach(t => S.pioche.push(neuve(t)));
+    melanger(S, S.pioche);
+    // 2. Plan Directeur : 4 / 3 / 2 Édifices révélés
+    for (const niv of [1, 2, 3]) {
+      const paquet = melanger(S, Object.keys(EDIFICES).filter(e => EDIFICES[e].n === niv));
+      S.plan[niv] = paquet.splice(0, REVELES[niv]).map(e => ({ e, fond: null }));
+      S.paquets[niv] = paquet;
+    }
+    // 3. Frontière
+    S.frontiere = Array.from({ length: FRONTIERE }, (_, i) => ({ c: S.pioche.pop(), vis: i < 2 }));
+    // 5. Mains de départ : 3 cartes sans Calamité
+    S.joueurs.forEach((p, j) => {
+      while (p.main.length < MAIN_DEPART) {
+        const c = S.pioche.pop();
+        if (estCal(c.t)) { S.pioche.push(c); melanger(S, S.pioche); log(S, `${p.nom} pioche ${nomCarte(c.t)} pour sa main de départ : remise dans la pioche, qui est remélangée.`, j); }
+        else p.main.push(c);
+      }
+    });
+    // 7. Premier joueur au hasard
+    S.premier = cfg.premier !== undefined ? cfg.premier : Math.floor(alea(S) * n);
+    S.actif = S.premier;
+    log(S, `Nouvelle partie à ${n} Gouverneurs. ${nomJ(S, S.premier)} commence.`);
+    debutTour(S);
+    resoudre(S);
+    return S;
+  }
+
+  // ------------------------------------------------------------------ déroulement du tour
+  function debutTour(S) {
+    const j = S.actif;
+    S.phase = "debut";
+    S.tour = { j, fen: {}, pouvoirs: {}, action: false, ruche: false, dernier: null, pasRecharge: false, surpresseurChaudiere: false };
+    log(S, `— Tour ${S.tourNo} : ${nomJ(S, j)} —`, j);
+    S.pile.push({ k: "limite", j }, { k: "finEffets", j }, { k: "debutEffets", j });
+  }
+  function finTour(S) {
+    const j = S.actif;
+    if (S.tour.pasRecharge) { compacter(S); log(S, "La Frontière n'est pas reconstituée (Planisphère Mécanique)."); }
+    else reconstituer(S);
+    const r = rayonnement(S, j);
+    if (r >= SEUIL && S.finDeclenchee === null) {
+      S.finDeclenchee = j;
+      log(S, `${nomJ(S, j)} atteint ${r} Rayonnement : la fin de partie est déclenchée. On termine le tour de table.`, j);
+    }
+    const n = S.joueurs.length;
+    S.actif = (j + 1) % n;
+    if (S.actif === S.premier) S.tourNo++;
+    if (S.finDeclenchee !== null && S.actif === S.premier) return decompte(S);
+    debutTour(S);
+  }
+
+  // ------------------------------------------------------------------ décompte final
+  function bonusFin(S, j) {
+    const p = J(S, j), b = [];
+    const nbBrevets = p.brevets.length;
+    if (possede(S, j, "ED-02")) b.push({ lbl: "Arsenal des Brevets", v: nbBrevets });
+    if (possede(S, j, "ED-12")) b.push({ lbl: "Arc des Pionniers", v: 2 * p.edifices.filter(e => EDIFICES[e].n === 3).length });
+    if (possede(S, j, "ED-21")) b.push({ lbl: "Citadelle d'Acier", v: Math.min(10, 2 * new Set(p.main.filter(x => estDom(x.t)).map(x => x.t)).size) });
+    if (p.brevets.some(x => x.t === "BR-12")) b.push({ lbl: "Registre des Brevets", v: nbBrevets });
+    return b;
+  }
+  function score(S, j) {
+    const b = bonusFin(S, j);
+    return { imprime: imprime(S, j), jetons: J(S, j).jetons, bonus: b, total: imprime(S, j) + J(S, j).jetons + b.reduce((s, x) => s + x.v, 0) };
+  }
+  function decompte(S) {
+    S.etape = "fin"; S.attente = null; S.pile = [];
+    S.scores = S.joueurs.map((p, j) => score(S, j));
+    const max = Math.max(...S.scores.map(x => x.total));
+    let g = S.scores.map((x, j) => j).filter(j => S.scores[j].total === max);
+    if (g.length > 1) { // égalité : l'Édifice de plus grande valeur imprimée
+      const meilleur = j => Math.max(0, ...J(S, j).edifices.map(e => EDIFICES[e].r));
+      const m = Math.max(...g.map(meilleur));
+      g = g.filter(j => meilleur(j) === m);
+    }
+    S.gagnants = g;
+    log(S, `Décompte final. ${g.map(j => nomJ(S, j)).join(" et ")} ${g.length > 1 ? "partagent" : "remporte"} la victoire avec ${max} Rayonnement.`);
+  }
+
+  // ------------------------------------------------------------------ file de tâches
+  function resoudre(S) {
+    let garde = 0;
+    while (S.etape === "jeu" && !S.attente && S.pile.length && garde++ < 10000) {
+      const t = S.pile.shift();
+      TACHES[t.k](S, t);
+    }
+  }
+  const avant = (S, ...t) => S.pile.unshift(...t);
+  // demander une décision : t est la tâche qui reprendra avec la réponse
+  function demanderCartes(S, j, t, n, ok, titre, o = {}) {
+    S.attente = Object.assign({ type: "cartes", j, n, ok: ok.map(x => x.id), titre, suite: t }, o);
+  }
+  function demanderChoix(S, j, t, options, titre, o = {}) {
+    S.attente = Object.assign({ type: "choix", j, options, titre, suite: t }, o);
+  }
+
+  // défausse de n cartes au choix (moins de n : tout défausser, V22)
+  function tacheDefausse(S, t, rep) {
+    const p = J(S, t.j);
+    if (rep) { rep.forEach(id => defausser(S, retirerMain(S, t.j, id))); log(S, `${p.nom} défausse ${rep.length} carte${rep.length > 1 ? "s" : ""}.`, t.j); return; }
+    if (t.n <= 0 || !p.main.length) return;
+    if (p.main.length <= t.n) { const n = p.main.length; p.main.splice(0).forEach(c => defausser(S, c)); log(S, `${p.nom} défausse toute sa main (${n} carte${n > 1 ? "s" : ""}).`, t.j); return; }
+    demanderCartes(S, t.j, t, t.n, p.main, t.titre || `Défaussez ${t.n} carte${t.n > 1 ? "s" : ""}`);
+  }
+
+  // Réquisition : la cible choisit la ou les cartes qu'elle donne
+  function tacheRequisition(S, t, rep) {
+    const cible = J(S, t.de);
+    if (rep) {
+      rep.forEach(id => J(S, t.pour).main.push(retirerMain(S, t.de, id)));
+      log(S, `${cible.nom} donne ${rep.length} carte${rep.length > 1 ? "s" : ""} à ${nomJ(S, t.pour)} (Réquisition).`, t.de);
+      return;
+    }
+    if (!t.vu) {
+      t.vu = true;
+      // Grande Caserne : chaque propriétaire autre que la cible gagne 1 jeton
+      S.joueurs.forEach((p, k) => { if (k !== t.de && actifEd(S, k, "ED-11")) jeton(S, k, 1, "Grande Caserne"); });
+    }
+    if (!cible.main.length) { log(S, `${cible.nom} n'a pas de carte : la Réquisition est sans effet.`, t.de); return; }
+    if (cible.main.length <= t.n) {
+      const n = cible.main.length;
+      cible.main.splice(0).forEach(c => J(S, t.pour).main.push(c));
+      log(S, `${cible.nom} donne ${n} carte${n > 1 ? "s" : ""} à ${nomJ(S, t.pour)} (Réquisition).`, t.de);
+      return;
+    }
+    demanderCartes(S, t.de, t, t.n, cible.main, `Réquisition : donnez ${t.n} carte${t.n > 1 ? "s" : ""} à ${nomJ(S, t.pour)}`);
+  }
+  const nReq = (S, pour) => (actifEd(S, pour, "ED-27") ? 2 : 1);
+
+  // ciblage (Réquisition ou Pillage) par un Édifice ou un Brevet, avec Palais de Justice (V13)
+  // cout : "aucun" | "dom" (1 carte Domaine) | "PC" (1 Population ou Commerce)
+  const cartesDom = (S, j, sauf = []) => J(S, j).main.filter(x => estDom(x.t) && !sauf.includes(x.id));
+  function peutPayerCiblage(S, j, cout, palais) {
+    const m = J(S, j).main;
+    const doms = m.filter(x => estDom(x.t));
+    if (cout === "aucun") return !palais || doms.length >= 1;
+    if (cout === "dom") return doms.length >= (palais ? 2 : 1);
+    const pc = m.filter(x => x.t === "P" || x.t === "C");
+    return pc.length >= 1 && (!palais || doms.length >= 2);
+  }
+  const ciblesPossibles = (S, j, cout) => autres(S, j).filter(k => peutPayerCiblage(S, j, cout, actifEd(S, k, "ED-08")));
+  function tacheCiblage(S, t, rep) {
+    const j = t.j;
+    if (!t.etape) {
+      const opts = ciblesPossibles(S, j, t.cout);
+      if (!opts.length) { log(S, `${nomJ(S, j)} : aucun Gouverneur ne peut être ciblé (${t.src}).`, j); return; }
+      t.etape = "cible";
+      if (opts.length === 1) return tacheCiblage(S, t, opts[0]);
+      return demanderChoix(S, j, t, opts.map(k => ({ v: k, lbl: nomJ(S, k) })), `${t.src} : choisissez le Gouverneur ciblé (${t.quoi === "req" ? "Réquisition" : "Pillage"})`);
+    }
+    if (t.etape === "cible") {
+      t.k2 = rep; t.palais = actifEd(S, t.k2, "ED-08"); t.paye = [];
+      log(S, `${nomJ(S, j)} cible ${nomJ(S, t.k2)} (${t.src}).`, j);
+      t.etape = "cout";
+      if (t.cout !== "aucun") {
+        const ok = t.cout === "PC" ? J(S, j).main.filter(x => x.t === "P" || x.t === "C") : cartesDom(S, j);
+        return demanderCartes(S, j, t, 1, ok, t.cout === "PC" ? "Défaussez 1 carte Population ou Commerce" : "Défaussez 1 carte Domaine");
+      }
+      return tacheCiblage(S, t, null);
+    }
+    if (t.etape === "cout") {
+      if (rep) { rep.forEach(id => { t.paye.push(id); defausser(S, retirerMain(S, j, id)); }); }
+      t.etape = "palais";
+      if (t.palais) return demanderCartes(S, j, t, 1, cartesDom(S, j), `Palais de Justice de ${nomJ(S, t.k2)} : défaussez 1 carte Domaine supplémentaire`);
+      return tacheCiblage(S, t, null);
+    }
+    if (t.etape === "palais") {
+      if (rep) { rep.forEach(id => defausser(S, retirerMain(S, j, id))); log(S, `${nomJ(S, j)} défausse 1 carte Domaine supplémentaire (Palais de Justice).`, j); }
+      if (t.quoi === "req") avant(S, { k: "requisition", de: t.k2, pour: j, n: nReq(S, j) });
+      else avant(S, { k: "pillage", de: t.k2, pour: j });
+    }
+  }
+  function tachePillage(S, t) {
+    const m = J(S, t.de).main;
+    if (!m.length) { log(S, `${nomJ(S, t.de)} n'a pas de carte : le Pillage est sans effet.`, t.pour); return; }
+    const c = m.splice(Math.floor(alea(S) * m.length), 1)[0];
+    J(S, t.pour).main.push(c);
+    log(S, `${nomJ(S, t.pour)} pille une carte au hasard dans la main de ${nomJ(S, t.de)}.`, t.pour);
+  }
+
+  // pioche d'une carte à la fois ; une Calamité piochée se résout (D1), ou attend si une autre est en cours (V4)
+  function tachePiocher(S, t) {
+    if (t.n <= 0) return;
+    const c = tirer(S);
+    if (!c) { log(S, "La pioche et la défausse sont vides : rien à piocher."); return; }
+    if (t.n > 1) avant(S, { k: "piocher", j: t.j, n: t.n - 1 });
+    // t.obs : nombre de Calamités déjà renvoyées sous la pioche par l'Observatoire pour cette même pioche
+    if (estCal(c.t)) {
+      log(S, `${nomJ(S, t.j)} pioche une Calamité : ${nomCarte(c.t)} !`, t.j);
+      const cal = { k: "calamite", j: t.j, c, ctx: { pioche: true, obs: t.obs || 0 } };
+      if (S.enCal > 0) S.calAttente.push(cal);
+      else avant(S, cal);
+      return;
+    }
+    J(S, t.j).main.push(c);
+  }
+
+  // ------------------------------------------------------------------ Calamités
+  function optionsReaction(S, j, ctx) {
+    const o = [];
+    // garde-fou (docs/decisions.md) : pas plus de renvois que de cartes dans la pioche, sinon la même Calamité reviendrait sans fin
+    if (ctx.pioche && actifEd(S, j, "ED-04") && (ctx.obs || 0) < S.pioche.length) o.push({ v: "observatoire", lbl: "Observatoire : la placer sous la pioche et piocher de nouveau" });
+    if (j === S.actif && S.etape === "jeu") {
+      for (const c of J(S, j).main) {
+        if (c.t === "BR-02") o.push({ v: c.id, lbl: "Jouer le Paratonnerre : l'annuler (elle va au-dessus de la pioche)" });
+        if (c.t === "BR-08") o.push({ v: c.id, lbl: "Jouer la Soupape de Sécurité : l'annuler (elle va sous la pioche)" });
+        if (c.t === "BR-06" && ctx.etendre) o.push({ v: c.id, lbl: "Jouer le Sismographe : la défausser et le placer dans la Frontière" });
+      }
+    }
+    return o;
+  }
+  function tacheCalamite(S, t, rep) {
+    const j = t.j, c = t.c;
+    if (rep === undefined) {
+      log(S, `${nomJ(S, j)} subit ${nomCarte(c.t)}.`, j);
+      const o = optionsReaction(S, j, t.ctx);
+      if (!o.length) return avant(S, { k: "calEffet", j, c, ctx: t.ctx });
+      return demanderChoix(S, j, t, [{ v: "subir", lbl: "Subir la Calamité" }].concat(o), `${nomCarte(c.t)} : ${CALAMITES[c.t].txt}`, { calamite: c.t });
+    }
+    if (rep === "subir") return avant(S, { k: "calEffet", j, c, ctx: t.ctx });
+    if (rep === "observatoire") {
+      S.pioche.unshift(c);
+      log(S, `${nomJ(S, j)} place ${nomCarte(c.t)} sous la pioche (Observatoire) et pioche de nouveau.`, j);
+      return avant(S, { k: "piocher", j, n: 1, obs: (t.ctx.obs || 0) + 1 });
+    }
+    const b = retirerMain(S, j, rep);
+    brevetJoue(S, j, b, { reaction: true });
+    if (b.t === "BR-02") { S.pioche.push(c); log(S, `${nomCarte(c.t)} est annulée et placée au-dessus de la pioche (Paratonnerre).`, j); }
+    else if (b.t === "BR-08") { S.pioche.unshift(c); log(S, `${nomCarte(c.t)} est annulée et placée sous la pioche (Soupape de Sécurité).`, j); }
+    else if (b.t === "BR-06") {
+      defausser(S, c);
+      S.frontiere[t.ctx.etendre.pos - 1] = { c: b, vis: true };
+      log(S, `${nomCarte(c.t)} est défaussée ; le Sismographe prend sa place dans la Frontière.`, j);
+    }
+    if (t.ctx.etendre) { log(S, "L'Étendre reprend à la carte suivante.", j); avant(S, { k: "etendre", j, obj: t.ctx.etendre.obj, pos: t.ctx.etendre.pos + 1 }); }
+  }
+  function tacheCalEffet(S, t) {
+    const j = t.j, c = t.c, p = J(S, j);
+    S.enCal++;
+    const fin = { k: "calFin", j, c, ctx: t.ctx };
+    const d = n => ({ k: "defausse", j, n, titre: `${nomCarte(c.t)} : défaussez ${n} carte${n > 1 ? "s" : ""}` });
+    switch (c.t) {
+      case "CL-01": p.crue = c; log(S, `${p.nom} place la Crue du Grand Fleuve devant lui : son prochain Édifice coûtera 1 carte Domaine de plus.`, j); return avant(S, d(3), fin);
+      case "CL-02": S.panne = j; log(S, `Panne Générale : les pouvoirs de tous les Édifices sont désactivés jusqu'au prochain tour de ${p.nom}.`, j); return avant(S, d(3), fin);
+      case "CL-03": return avant(S, d(3), fin);
+      case "CL-04": return avant(S, { k: "revolte", j }, d(1), fin);
+      case "CL-05": p.sabotage = true; log(S, `Sabotage : la limite de main de ${p.nom} est de 5 cartes jusqu'à son prochain tour.`, j); return avant(S, d(3), fin);
+      case "CL-06": return avant(S, { k: "pillards", j }, d(4), fin);
+      case "CL-07": return avant(S, ...depuis(S, j).map(k => ({ k: "piocher", j: k, n: 1 })), d(4), fin);
+      case "CL-08": return avant(S, ...depuis(S, j).map(k => ({ k: "defausse", j: k, n: 1, titre: "Épidémie : défaussez 1 carte" })), d(3), fin);
+      case "CL-09": return avant(S, { k: "marcheNoir", j, ordre: depuis(S, j), i: 0, pris: [] }, d(3), fin);
+    }
+  }
+  function tacheCalFin(S, t) {
+    if (t.c.t !== "CL-01") defausser(S, t.c);
+    S.enCal--;
+    if (S.enCal === 0 && S.calAttente.length) avant(S, ...S.calAttente.splice(0));
+  }
+  function tacheRevolte(S, t, rep) {
+    const j = t.j;
+    if (t.k2 === undefined) {
+      if (rep !== undefined) t.k2 = rep;
+      else {
+        const o = autres(S, j), min = Math.min(...o.map(k => rayonnement(S, k)));
+        const ex = o.filter(k => rayonnement(S, k) === min);
+        if (ex.length > 1) return demanderChoix(S, j, t, ex.map(k => ({ v: k, lbl: nomJ(S, k) })), "Révolte Ouvrière : égalité, choisissez le Gouverneur qui reçoit la carte");
+        t.k2 = ex[0];
+      }
+      const doms = cartesDom(S, j);
+      if (!doms.length) { log(S, `${nomJ(S, j)} n'a pas de carte Domaine à donner.`, j); return; }
+      return demanderCartes(S, j, t, 1, doms, `Révolte Ouvrière : donnez 1 carte Domaine à ${nomJ(S, t.k2)}`);
+    }
+    J(S, t.k2).main.push(retirerMain(S, j, rep[0]));
+    log(S, `${nomJ(S, j)} donne 1 carte Domaine à ${nomJ(S, t.k2)} (Révolte Ouvrière).`, j);
+  }
+  function tachePillards(S, t, rep) {
+    const o = autres(S, t.j);
+    if (rep === undefined && o.length > 1) return demanderChoix(S, t.j, t, o.map(k => ({ v: k, lbl: nomJ(S, k) })), "Pillards de la Frontière : quel Gouverneur doit vous payer une Réquisition ?");
+    const k = rep === undefined ? o[0] : rep;
+    log(S, `${nomJ(S, k)} doit payer une Réquisition à ${nomJ(S, t.j)} (Pillards de la Frontière).`, t.j);
+    avant(S, { k: "requisition", de: k, pour: t.j, n: nReq(S, t.j) });
+  }
+  function tacheMarcheNoir(S, t, rep) {
+    if (rep) { t.pris.push({ de: t.ordre[t.i], c: retirerMain(S, t.ordre[t.i], rep[0]) }); t.i++; }
+    while (t.i < t.ordre.length) {
+      const k = t.ordre[t.i];
+      if (J(S, k).main.length) return demanderCartes(S, k, t, 1, J(S, k).main, "Marché Noir : choisissez la carte que vous passez, face cachée, à votre voisin de gauche");
+      t.i++;
+    }
+    const n = S.joueurs.length;
+    t.pris.forEach(x => J(S, (x.de + 1) % n).main.push(x.c));
+    log(S, "Marché Noir : chaque Gouverneur passe une carte, face cachée, à son voisin de gauche.", t.j);
+  }
+
+  // ------------------------------------------------------------------ actions : Étendre
+  function tacheEtendre(S, t) {
+    const j = t.j;
+    for (let pos = t.pos; pos <= t.obj; pos++) {
+      const s = S.frontiere[pos - 1];
+      if (!s) continue;
+      S.frontiere[pos - 1] = null;
+      if (estCal(s.c.t)) {
+        log(S, `Position ${pos} : ${nomCarte(s.c.t)} ! L'Étendre s'arrête.`, j);
+        return avant(S, { k: "calamite", j, c: s.c, ctx: { etendre: { obj: t.obj, pos } } });
+      }
+      J(S, j).main.push(s.c);
+      log(S, `Position ${pos} : ${nomCarte(s.c.t)}.`, j);
+    }
+    avant(S, { k: "etendreReussi", j, obj: t.obj });
+  }
+  function tacheEtendreReussi(S, t, rep) {
+    const j = t.j;
+    if (rep === undefined && !t.vu) {
+      t.vu = true;
+      log(S, `${nomJ(S, j)} réussit son Étendre (position ${t.obj}).`, j);
+      if (t.obj >= 4 && actifEd(S, j, "ED-19")) {
+        const i = S.defausse.findIndex(x => x.t === "X");
+        if (i >= 0) { J(S, j).main.push(S.defausse.splice(i, 1)[0]); log(S, `${nomJ(S, j)} prend 1 Vapeur dans la défausse et la montre à la table (Faubourg des Pionniers).`, j); }
+        else log(S, "Faubourg des Pionniers : aucune Vapeur dans la défausse.", j);
+      }
+      if (actifEd(S, j, "ED-30")) {
+        compacter(S);
+        const opts = [0, 1].filter(i => S.frontiere[i] && estDom(S.frontiere[i].c.t));
+        if (!opts.length) { log(S, "La Ville-Nouvelle : aucune carte Domaine visible après glissement.", j); return; }
+        if (opts.length === 1 || S.frontiere[opts[0]].c.t === S.frontiere[opts[1]].c.t) return tacheEtendreReussi(S, t, opts[0]);
+        return demanderChoix(S, j, t, opts.map(i => ({ v: i, lbl: `Position ${i + 1} : ${nomCarte(S.frontiere[i].c.t)}` })), "La Ville-Nouvelle : prenez 1 carte Domaine visible");
+      }
+      return;
+    }
+    if (rep !== undefined) {
+      const s = S.frontiere[rep];
+      S.frontiere[rep] = null;
+      J(S, j).main.push(s.c);
+      log(S, `${nomJ(S, j)} prend ${nomCarte(s.c.t)} en position ${rep + 1} (La Ville-Nouvelle).`, j);
+    }
+  }
+
+  // ------------------------------------------------------------------ actions : Délibérer
+  function tacheRetirerPos1(S, t) {
+    const s = S.frontiere.shift();
+    S.frontiere.push(null);
+    if (s) { defausser(S, s.c); log(S, `${nomJ(S, t.j)} retire la carte en position 1 de la Frontière : ${nomCarte(s.c.t)}.`, t.j); }
+  }
+
+  // ------------------------------------------------------------------ actions : Bâtir (coût, paiement, Primautés)
+  function slotPlan(S, n, i) { return S.plan[n] && S.plan[n][i]; }
+  // coût final (V5) : réductions (plancher 0), puis augmentations, puis fondations posées par soi
+  function cout(S, j, n, i, banque) {
+    const s = slotPlan(S, n, i), E = EDIFICES[s.e], req = parseCout(E.cout), det = [];
+    let X = 0;
+    if (!panne(S)) {
+      for (const e of J(S, j).edifices) for (const d of REDUCTIONS[e] || []) if (req[d] > 0) { req[d]--; det.push(`−1 ${DOM[d].nom} (${EDIFICES[e].nom})`); }
+      if (possede(S, j, "ED-26") && banque && req[banque] > 0) { req[banque]--; det.push(`−1 ${DOM[banque].nom} (La Grande Banque)`); }
+    }
+    const h = S.primaute[E.d];
+    if (h !== null && h !== j) { req[E.d]++; det.push(`+1 ${DOM[E.d].nom} (Primauté de ${nomJ(S, h)})`); }
+    if (J(S, j).crue) { X++; det.push("+1 carte Domaine au choix (Crue du Grand Fleuve)"); }
+    if (s.fond && s.fond.j !== j) { X++; det.push(`+1 carte au choix (fondations de ${nomJ(S, s.fond.j)})`); }
+    if (s.fond && s.fond.j === j) for (const c of s.fond.cartes) if (req[c.t] > 0) { req[c.t]--; det.push(`−1 ${DOM[c.t].nom} (fondations posées)`); }
+    return { req, X, det };
+  }
+  // options de coût : La Grande Banque (−1 au choix) multiplie les possibilités
+  function couts(S, j, n, i) {
+    if (!panne(S) && possede(S, j, "ED-26")) {
+      const base = parseCout(EDIFICES[slotPlan(S, n, i).e].cout);
+      const ds = DOMAINES.filter(d => base[d] > 0);
+      return ds.map(d => Object.assign(cout(S, j, n, i, d), { banque: d }));
+    }
+    return [cout(S, j, n, i, null)];
+  }
+  // le paiement couvre-t-il le coût ? doubles : Domaines qui comptent double (Chaudière) ; bourse : 1 carte Commerce compte double
+  function couvre(c, cartes, doubles, bourse) {
+    const cnt = { A: 0, S: 0, C: 0, V: 0, P: 0 };
+    let vap = 0;
+    for (const x of cartes) { if (x.t === "X") vap++; else if (estDom(x.t)) cnt[x.t]++; else return false; }
+    let deficit = 0, reste = 0;
+    for (const d of DOMAINES) {
+      const need = c.req[d], n = cnt[d];
+      let used, units;
+      if (doubles.includes(d)) { used = Math.min(n, Math.ceil(need / 2)); units = 2 * used; }
+      else if (bourse && d === "C" && n > 0 && need > 0) { used = Math.min(n, Math.max(1, need - 1)); units = used + 1; }
+      else { used = Math.min(n, need); units = used; }
+      deficit += Math.max(0, need - units);
+      reste += n - used;
+    }
+    if (deficit > vap) return false;
+    return c.X <= reste + vap - deficit;
+  }
+  // paiement valide et sans carte superflue, pour au moins une option (Grande Banque, Domaine de la Chaudière)
+  function paiementValide(S, j, n, i, cartes, nbDoubles) {
+    const bourse = actifEd(S, j, "ED-16");
+    for (const c of couts(S, j, n, i)) {
+      const ds = DOMAINES.filter(d => c.req[d] > 0);
+      const combis = nbDoubles === 0 ? [[]] : nbDoubles === 1 ? ds.map(d => [d]) : ds.flatMap((a, k) => ds.slice(k + 1).map(b => [a, b])).concat(ds.length === 1 ? [[ds[0]]] : []);
+      for (const dbl of combis) {
+        if (!couvre(c, cartes, dbl, bourse)) continue;
+        if (cartes.some((x, k) => couvre(c, cartes.filter((y, m) => m !== k), dbl, bourse))) continue;
+        return { ok: true, cout: c, doubles: dbl };
+      }
+    }
+    for (const c of couts(S, j, n, i)) for (const dbl of nbDoubles ? DOMAINES.map(d => [d]) : [[]]) if (couvre(c, cartes, dbl, bourse)) return { ok: false, raison: "Il y a des cartes en trop dans le paiement." };
+    return { ok: false, raison: "Ces cartes ne suffisent pas à payer le coût." };
+  }
+  // paiement automatique (aide de l'interface et de l'IA) : cartes du bon Domaine d'abord, puis Vapeur
+  function paiementAuto(S, j, n, i) {
+    const m = J(S, j).main, bourse = actifEd(S, j, "ED-16");
+    let meilleur = null;
+    for (const c of couts(S, j, n, i)) {
+      const pris = [], dispo = m.filter(x => estDom(x.t) || x.t === "X").slice();
+      const prendre = f => { const k = dispo.findIndex(f); if (k < 0) return null; const x = dispo.splice(k, 1)[0]; pris.push(x); return x; };
+      let manque = 0;
+      for (const d of DOMAINES) {
+        let need = c.req[d];
+        if (need > 0 && bourse && d === "C" && prendre(x => x.t === "C")) need -= 2;
+        while (need > 0) { if (prendre(x => x.t === d)) need--; else { manque += need; need = 0; } }
+      }
+      for (let k = 0; k < manque; k++) if (!prendre(x => x.t === "X")) { pris.length = 0; break; }
+      if (manque && !pris.length) continue;
+      // supplément au choix : la carte Domaine la plus abondante restante, sinon une Vapeur
+      for (let k = 0; k < c.X; k++) {
+        const cnt = {}; dispo.forEach(x => { if (estDom(x.t)) cnt[x.t] = (cnt[x.t] || 0) + 1; });
+        const d = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0];
+        if (!(d ? prendre(x => x.t === d) : prendre(x => x.t === "X"))) { pris.length = 0; break; }
+      }
+      if (!pris.length && (DOMAINES.some(d => c.req[d] > 0) || c.X)) continue;
+      const v = pris.filter(x => x.t === "X").length;
+      if (!meilleur || pris.length + v * 0.5 < meilleur.n) meilleur = { ids: pris.map(x => x.id), n: pris.length + v * 0.5 };
+    }
+    if (!meilleur) return null;
+    const cartes = meilleur.ids.map(id => carteMain(S, j, id));
+    return paiementValide(S, j, n, i, cartes, 0).ok ? meilleur.ids : null;
+  }
+  function primautes(S, j, d) {
+    const h = S.primaute[d];
+    if (h !== null && h !== j) jeton(S, h, 1, `Primauté ${DOM[d].nom}`); // bonus avant tout transfert (V6)
+    const nb = J(S, j).edifices.filter(e => EDIFICES[e].d === d).length;
+    if (h === null || (h !== j && nb >= 2)) {
+      S.primaute[d] = j;
+      log(S, `${nomJ(S, j)} prend la Primauté ${DOM[d].nom}${h !== null ? " à " + nomJ(S, h) : ""}.`, j);
+    }
+  }
+
+  // ------------------------------------------------------------------ Brevets
+  // un Brevet joué va dans la pile de Brevets déposés (sauf le Sismographe) ; Tour de Veille des adversaires
+  function brevetJoue(S, j, c, o = {}) {
+    if (c.t !== "BR-06") J(S, j).brevets.push(c);
+    log(S, `${nomJ(S, j)} joue le Brevet « ${nomCarte(c.t)} ».`, j);
+    S.joueurs.forEach((p, k) => { if (k !== j && actifEd(S, k, "ED-22")) jeton(S, k, 1, "Tour de Veille"); });
+    if (!o.reaction && !o.surpresseur && !o.chaudiere) {
+      const ph = S.phase;
+      S.tour.fen[ph] = true;
+      if (ph === "debut") S.phase = "avant"; // la fenêtre de début de tour est consommée
+    }
+  }
+  function fenetreLibre(S) { return ["debut", "avant", "apres"].includes(S.phase) && !S.tour.fen[S.phase]; }
+  function tachePlanisphere(S, t, rep) {
+    const j = t.j;
+    if (rep === undefined) {
+      const opts = [0, 1].filter(i => S.frontiere[i] && S.frontiere[i].vis && estDom(S.frontiere[i].c.t));
+      if (!opts.length) { log(S, "Aucune carte Domaine visible en position 1-2.", j); return; }
+      if (opts.length === 1 || S.frontiere[opts[0]].c.t === S.frontiere[opts[1]].c.t) return tachePlanisphere(S, t, opts[0]);
+      return demanderChoix(S, j, t, opts.map(i => ({ v: i, lbl: `Position ${i + 1} : ${nomCarte(S.frontiere[i].c.t)}` })), "Planisphère Mécanique : prenez 1 carte Domaine visible");
+    }
+    const s = S.frontiere[rep];
+    S.frontiere[rep] = null;
+    J(S, j).main.push(s.c);
+    log(S, `${nomJ(S, j)} prend ${nomCarte(s.c.t)} en position ${rep + 1}.`, j);
+  }
+  // échange d'une carte de la main avec une carte Domaine de la défausse (consultation privée, D3)
+  function tacheEchange(S, t, rep) {
+    const j = t.j;
+    if (t.depose === undefined) {
+      if (rep === undefined) {
+        if (!J(S, j).main.length) { log(S, `${nomJ(S, j)} n'a pas de carte à échanger.`, j); return; }
+        return demanderCartes(S, j, t, 1, J(S, j).main, `${t.src} : choisissez la carte de votre main à échanger`);
+      }
+      t.depose = rep[0];
+      const doms = S.defausse.map((x, k) => ({ x, k })).filter(o => estDom(o.x.t));
+      if (!doms.length) { log(S, `${t.src} : aucune carte Domaine dans la défausse.`, j); return; }
+      const types = [...new Set(doms.map(o => o.x.t))];
+      return demanderChoix(S, j, t, types.map(d => ({ v: d, lbl: `${DOM[d].nom} (${doms.filter(o => o.x.t === d).length} dans la défausse)` })), `${t.src} : quelle carte Domaine prenez-vous dans la défausse ? (consultation privée)`, { prive: true });
+    }
+    const k = S.defausse.map(x => x.t).lastIndexOf(rep);
+    const pris = S.defausse[k];
+    const donne = retirerMain(S, j, t.depose);
+    S.defausse[k] = donne; // l'ordre de la défausse n'est pas changé : la carte donnée prend la place de la carte prise
+    if (estCal(donne.t)) S.calDefaussees++;
+    J(S, j).main.push(pris);
+    log(S, `${nomJ(S, j)} échange 1 carte de sa main avec 1 carte Domaine de la défausse (${t.src}).`, j);
+  }
+  function tacheRetro(S, t, rep) {
+    const j = t.j;
+    if (rep !== undefined) {
+      const k = t.ordre[t.i], p = J(S, k), m = p.brevets.findIndex(x => x.id === rep);
+      J(S, j).main.push(p.brevets.splice(m, 1)[0]);
+      log(S, `${nomJ(S, j)} prend « ${nomCarte(J(S, j).main[J(S, j).main.length - 1].t)} » dans la pile de Brevets de ${p.nom}.`, j);
+      t.i++;
+    }
+    if (!t.ordre) { t.ordre = depuis(S, j).slice(1); t.i = 0; }
+    while (t.i < t.ordre.length) {
+      const k = t.ordre[t.i], b = J(S, k).brevets;
+      if (b.length) return demanderChoix(S, j, t, b.map(x => ({ v: x.id, lbl: nomCarte(x.t) })), `Rétro-Ingénierie : prenez 1 Brevet dans la pile de ${nomJ(S, k)}`);
+      t.i++;
+    }
+  }
+  function tacheSirene(S, t) {
+    log(S, `${nomJ(S, t.j)} pioche ${t.n} carte${t.n > 1 ? "s" : ""}, puis défausse 2 cartes (Sirène d'Usine).`, t.j);
+    avant(S, { k: "piocher", j: t.j, n: t.n }, { k: "defausse", j: t.j, n: 2, titre: "Sirène d'Usine : défaussez 2 cartes" });
+  }
+  function tacheTelescope(S, t) {
+    const p = J(S, t.j);
+    S.frontiere.forEach(s => { if (s && !s.vis && !p.connues.includes(s.c.id)) p.connues.push(s.c.id); });
+    log(S, `${p.nom} regarde secrètement les cartes cachées de la Frontière (Télescope à Vapeur).`, t.j);
+  }
+
+  // ------------------------------------------------------------------ pouvoirs « Une fois par tour »
+  function tacheCartographes(S, t, rep) {
+    const j = t.j, p = J(S, j);
+    if (rep === undefined) {
+      const o = S.frontiere.map((s, i) => ({ s, i })).filter(x => x.s && !x.s.vis);
+      if (!o.length) { log(S, "Aucune carte cachée dans la Frontière.", j); return; }
+      return demanderChoix(S, j, t, o.map(x => ({ v: x.i, lbl: `Position ${x.i + 1}` })), "Bureau des Cartographes : quelle carte cachée regardez-vous ?");
+    }
+    const c = S.frontiere[rep].c;
+    if (!p.connues.includes(c.id)) p.connues.push(c.id);
+    log(S, `${p.nom} regarde la carte cachée en position ${rep + 1} (Bureau des Cartographes).`, j);
+  }
+  function tacheAcademie(S, t, rep) {
+    const j = t.j;
+    if (rep === undefined) {
+      const ok = cartesDom(S, j).filter(x => cartesDom(S, j).filter(y => y.t === x.t).length >= 2);
+      return demanderCartes(S, j, t, 2, ok, "Académie des Sciences : défaussez 2 cartes Domaine identiques", { identiques: true });
+    }
+    rep.forEach(id => defausser(S, retirerMain(S, j, id)));
+    log(S, `${nomJ(S, j)} défausse 2 cartes Domaine identiques pour piocher 1 carte (Académie des Sciences).`, j);
+    avant(S, { k: "piocher", j, n: 1 });
+  }
+  function tacheUrbanisme(S, t, rep) {
+    const j = t.j;
+    if (rep === undefined) {
+      const o = S.frontiere.map((s, i) => ({ s, i })).filter(x => x.s);
+      return demanderChoix(S, j, t, o.map(x => ({ v: x.i, lbl: `Position ${x.i + 1} : ${x.s.vis ? nomCarte(x.s.c.t) : "carte cachée"}` })), "Bureau d'Urbanisme : quelle carte de la Frontière mettez-vous sous la pioche ?");
+    }
+    const s = S.frontiere[rep];
+    S.frontiere[rep] = null;
+    S.pioche.unshift(s.c);
+    log(S, `${nomJ(S, j)} met la carte en position ${rep + 1} ${s.vis ? "(" + nomCarte(s.c.t) + ") " : ""}sous la pioche (Bureau d'Urbanisme).`, j);
+  }
+
+  const TACHES = {
+    limite(S, t, rep) {
+      const p = J(S, t.j);
+      if (rep) { rep.forEach(id => defausser(S, retirerMain(S, t.j, id))); log(S, `${p.nom} défausse ${rep.length} carte${rep.length > 1 ? "s" : ""} (limite de main).`, t.j); return; }
+      const n = p.main.length - limiteMain(S, t.j);
+      if (n > 0) demanderCartes(S, t.j, t, n, p.main, `Limite de main (${limiteMain(S, t.j)}) : défaussez ${n} carte${n > 1 ? "s" : ""}`);
+    },
+    finEffets(S, t) {
+      const p = J(S, t.j);
+      if (S.panne === t.j) { S.panne = null; log(S, "La Panne Générale prend fin.", t.j); }
+      if (p.sabotage) { p.sabotage = false; log(S, `Le Sabotage de ${p.nom} prend fin.`, t.j); }
+    },
+    debutEffets(S, t) { if (actifEd(S, t.j, "ED-01")) jeton(S, t.j, 1, "Fort de la Frontière"); },
+    piocher: tachePiocher,
+    defausse: tacheDefausse,
+    calamite: tacheCalamite,
+    calEffet: tacheCalEffet,
+    calFin: tacheCalFin,
+    revolte: tacheRevolte,
+    pillards: tachePillards,
+    marcheNoir: tacheMarcheNoir,
+    requisition: tacheRequisition,
+    ciblage: tacheCiblage,
+    pillage: tachePillage,
+    etendre: tacheEtendre,
+    etendreReussi: tacheEtendreReussi,
+    retirerPos1: tacheRetirerPos1,
+    planisphere: tachePlanisphere,
+    echange: tacheEchange,
+    retro: tacheRetro,
+    sirene: tacheSirene,
+    telescope: tacheTelescope,
+    cartographes: tacheCartographes,
+    academie: tacheAcademie,
+    urbanisme: tacheUrbanisme,
+    dernier(S, t) { S.tour.dernier = { t: t.t, n: t.n }; },
+    finAction(S) { S.phase = "apres"; },
+  };
+
+  // ------------------------------------------------------------------ actions possibles
+  const enAttenteDeRien = S => S.etape === "jeu" && !S.attente && !S.pile.length;
+  function peutAgir(S) { return enAttenteDeRien(S) && ["debut", "avant"].includes(S.phase) && !S.tour.action; }
+  function peutRuche(S) { return enAttenteDeRien(S) && S.phase === "apres" && actifEd(S, S.actif, "ED-29") && !S.tour.ruche; }
+  function objectifMax(S) { return derniereFrontiere(S); }
+  // fondations : Édifices du Plan sans fondations adverses ; cartes Domaine du coût de base (V7, docs/decisions.md)
+  function fondationsPossibles(S, j, n, i) {
+    const s = slotPlan(S, n, i);
+    if (!s || (s.fond && s.fond.j !== j)) return null;
+    const base = parseCout(EDIFICES[s.e].cout);
+    const deja = { A: 0, S: 0, C: 0, V: 0, P: 0 };
+    if (s.fond) s.fond.cartes.forEach(c => deja[c.t]++);
+    return J(S, j).main.filter(x => estDom(x.t) && base[x.t] > deja[x.t]);
+  }
+  function brevetJouable(S, j, c) {
+    if (j !== S.actif || !enAttenteDeRien(S)) return { ok: false, raison: "Pas maintenant." };
+    if (["BR-02", "BR-06", "BR-08"].includes(c.t)) return { ok: false, raison: "Se joue en réaction, quand vous subissez une Calamité." };
+    if (c.t === "BR-01") return { ok: false, raison: "Se joue en bâtissant un Édifice (choisissez-la dans la fenêtre Bâtir)." };
+    if (c.t === "BR-10") return S.tour.dernier && DOUBLABLES.includes(S.tour.dernier.t) ? { ok: true } : { ok: false, raison: "Se joue juste après un Brevet qu'il peut doubler." };
+    if (!fenetreLibre(S)) return { ok: false, raison: S.phase === "action" ? "Pas pendant l'action." : "Un seul Brevet par fenêtre de jeu." };
+    if (c.t === "BR-05" && S.phase !== "debut") return { ok: false, raison: "Se joue au début de votre tour." };
+    if (c.t === "BR-11" && !cartesDom(S, j).filter(x => x.id !== c.id).length) return { ok: false, raison: "Il faut 1 carte Domaine à défausser." };
+    return { ok: true };
+  }
+  const POUVOIRS_TOUR = ["ED-03", "ED-13", "ED-17", "ED-24", "ED-28"];
+  function pouvoirUtilisable(S, j, e) {
+    if (j !== S.actif || !enAttenteDeRien(S) || !["debut", "avant", "apres"].includes(S.phase)) return { ok: false, raison: "Pas maintenant." };
+    if (!possede(S, j, e) || !POUVOIRS_TOUR.includes(e)) return { ok: false, raison: "Pouvoir indisponible." };
+    if (panne(S)) return { ok: false, raison: "Panne Générale : pouvoirs désactivés." };
+    if (S.tour.pouvoirs[e]) return { ok: false, raison: "Déjà utilisé ce tour." };
+    if (e === "ED-03" && !S.frontiere.some(s => s && !s.vis)) return { ok: false, raison: "Aucune carte cachée." };
+    if (e === "ED-13" && !DOMAINES.some(d => cartesDom(S, j).filter(x => x.t === d).length >= 2)) return { ok: false, raison: "Il faut 2 cartes Domaine identiques." };
+    if (e === "ED-17" && !ciblesPossibles(S, j, "PC").length) return { ok: false, raison: "Il faut 1 carte Population ou Commerce (et une cible possible)." };
+    if (e === "ED-24" && !J(S, j).main.length) return { ok: false, raison: "Main vide." };
+    if (e === "ED-28" && !S.frontiere.some(Boolean)) return { ok: false, raison: "Frontière vide." };
+    return { ok: true };
+  }
+
+  // ------------------------------------------------------------------ apply
+  function apply(S, j, a) {
+    if (S.etape !== "jeu") return { error: "La partie est terminée." };
+    // réponse à une décision attendue
+    if (S.attente) {
+      const W = S.attente;
+      if (W.j !== j) return { error: "Ce n'est pas à ce joueur de décider." };
+      let rep;
+      if (W.type === "cartes") {
+        if (a.type !== "cartes" || !Array.isArray(a.ids)) return { error: "Choisissez des cartes." };
+        const ids = [...new Set(a.ids)];
+        if (ids.length !== W.n) return { error: `Choisissez exactement ${W.n} carte${W.n > 1 ? "s" : ""}.` };
+        if (ids.some(id => !W.ok.includes(id))) return { error: "Carte non autorisée." };
+        if (W.identiques && new Set(ids.map(id => carteMain(S, j, id).t)).size !== 1) return { error: "Les 2 cartes doivent être identiques." };
+        rep = ids;
+      } else {
+        if (a.type !== "choisir" || !W.options.some(o => o.v === a.v)) return { error: "Choix invalide." };
+        rep = a.v;
+      }
+      S.attente = null;
+      TACHES[W.suite.k](S, W.suite, rep);
+      resoudre(S);
+      return { ok: true };
+    }
+    if (S.pile.length) { resoudre(S); return { error: "Résolution en cours." }; }
+    if (j !== S.actif) return { error: "Ce n'est pas votre tour." };
+    const p = J(S, j);
+    // le Surpresseur se joue « juste après » : toute autre action efface le dernier Brevet doublable
+    if (!(a.type === "brevet" && carteMain(S, j, a.id) && carteMain(S, j, a.id).t === "BR-10")) S.tour.dernier = null;
+    switch (a.type) {
+      case "etendre":
+      case "deliberer": {
+        const ruche = !peutAgir(S) && peutRuche(S);
+        if (!peutAgir(S) && !ruche) return { error: "Vous avez déjà fait votre action." };
+        if (ruche) { S.tour.ruche = true; compacter(S); log(S, `${p.nom} effectue une action supplémentaire (La Ruche Industrielle).`, j); }
+        if (a.type === "etendre") {
+          const max = objectifMax(S);
+          if (!Number.isInteger(a.obj) || a.obj < 1 || a.obj > max) return { error: `Objectif entre 1 et ${max}.` };
+          log(S, `${p.nom} étend jusqu'en position ${a.obj}.`, j);
+          S.pile.push({ k: "etendre", j, obj: a.obj, pos: 1 });
+        } else {
+          const n = actifEd(S, j, "ED-14") ? 2 : 1;
+          log(S, `${p.nom} délibère${n === 2 ? " (Conseil des Ingénieurs : pioche 2 cartes)" : ""}.`, j);
+          S.pile.push({ k: "piocher", j, n }, { k: "defausse", j, n: 1, titre: "Délibérer : défaussez 1 carte" }, { k: "retirerPos1", j });
+        }
+        S.tour.action = true; S.phase = "action";
+        S.pile.push({ k: "finAction", j });
+        break;
+      }
+      case "batir": {
+        if (!peutAgir(S)) return { error: "Vous avez déjà fait votre action." };
+        const s = slotPlan(S, a.n, a.i);
+        if (!s) return { error: "Édifice introuvable." };
+        const ids = [...new Set(a.ids || [])];
+        const cartes = ids.map(id => carteMain(S, j, id));
+        if (cartes.some(x => !x)) return { error: "Carte absente de la main." };
+        let nb = 0;
+        const ch = a.chaudiere ? carteMain(S, j, a.chaudiere) : null, su = a.surpresseur ? carteMain(S, j, a.surpresseur) : null;
+        if (a.chaudiere) { if (!ch || ch.t !== "BR-01") return { error: "Chaudière absente." }; nb = 1; }
+        if (a.surpresseur) { if (!ch || !su || su.t !== "BR-10") return { error: "Le Surpresseur double la Chaudière jouée." }; nb = 2; }
+        if (cartes.some(x => x === ch || x === su)) return { error: "Un Brevet ne paie pas un coût." };
+        const v = paiementValide(S, j, a.n, a.i, cartes, nb);
+        if (!v.ok) return { error: v.raison };
+        // construction
+        S.tour.action = true; S.phase = "action"; S.tour.dernier = null;
+        const E = EDIFICES[s.e];
+        if (ch) { retirerMain(S, j, ch.id); brevetJoue(S, j, ch, { chaudiere: true }); S.tour.fen.action = true; log(S, `Chaudière Haute Pression : les cartes ${v.doubles.map(d => DOM[d].nom).join(" et ")} comptent double.`, j); }
+        if (su) { retirerMain(S, j, su.id); brevetJoue(S, j, su, { surpresseur: true }); }
+        ids.forEach(id => defausser(S, retirerMain(S, j, id)));
+        if (s.fond) { s.fond.cartes.forEach(c => defausser(S, c)); if (s.fond.j !== j) log(S, `${nomJ(S, s.fond.j)} perd les fondations posées sur ${E.nom}.`, s.fond.j); }
+        if (p.crue) { defausser(S, p.crue); p.crue = null; }
+        p.edifices.push(s.e);
+        log(S, `${p.nom} bâtit ${E.nom} (+${E.r} Rayonnement)${v.cout.banque ? " (Grande Banque : −1 " + DOM[v.cout.banque].nom + ")" : ""}.`, j);
+        primautes(S, j, E.d);
+        // remplacement par le paquet du même niveau
+        if (S.paquets[a.n].length) S.plan[a.n][a.i] = { e: S.paquets[a.n].pop(), fond: null };
+        else S.plan[a.n].splice(a.i, 1);
+        // pouvoirs immédiats (désactivés par la Panne Générale)
+        if (E.type === "immediat" && panne(S)) log(S, "Panne Générale : le pouvoir immédiat est perdu.", j);
+        else if (s.e === "ED-07") S.pile.push({ k: "ciblage", j, quoi: "req", cout: "aucun", src: E.nom });
+        else if (s.e === "ED-09") S.pile.push({ k: "piocher", j, n: 2 });
+        else if (s.e === "ED-10") S.pile.push(...depuis(S, j).map(k => ({ k: "piocher", j: k, n: 1 })));
+        else if (s.e === "ED-18") S.pile.push({ k: "ciblage", j, quoi: "pil", cout: "aucun", src: E.nom });
+        S.pile.push({ k: "finAction", j });
+        break;
+      }
+      case "fondations": {
+        if (!peutAgir(S)) return { error: "Vous avez déjà fait votre action." };
+        const ok = fondationsPossibles(S, j, a.n, a.i);
+        if (!ok) return { error: "Un adversaire a déjà posé des fondations sur cet Édifice." };
+        const ids = [...new Set(a.ids || [])];
+        if (ids.length < 1 || ids.length > 2) return { error: "Posez 1 ou 2 cartes Domaine." };
+        const s = slotPlan(S, a.n, a.i), base = parseCout(EDIFICES[s.e].cout);
+        const cartes = ids.map(id => carteMain(S, j, id));
+        if (cartes.some(x => !x || !estDom(x.t))) return { error: "Seules des cartes Domaine peuvent être posées." };
+        const deja = { A: 0, S: 0, C: 0, V: 0, P: 0 };
+        if (s.fond) s.fond.cartes.forEach(c => deja[c.t]++);
+        for (const c of cartes) { deja[c.t]++; if (deja[c.t] > base[c.t]) return { error: `Le coût de ${EDIFICES[s.e].nom} ne demande pas autant de ${DOM[c.t].nom}.` }; }
+        if (!s.fond) s.fond = { j, cartes: [] };
+        ids.forEach(id => s.fond.cartes.push(retirerMain(S, j, id)));
+        S.tour.action = true; S.phase = "apres"; S.tour.dernier = null;
+        log(S, `${p.nom} pose ${ids.length} carte${ids.length > 1 ? "s" : ""} en fondations sur ${EDIFICES[s.e].nom} (${cartes.map(c => DOM[c.t].nom).join(", ")}).`, j);
+        break;
+      }
+      case "brevet": {
+        const c = carteMain(S, j, a.id);
+        if (!c || !estBre(c.t)) return { error: "Brevet absent de la main." };
+        const v = brevetJouable(S, j, c);
+        if (!v.ok) return { error: v.raison };
+        retirerMain(S, j, c.id);
+        if (c.t === "BR-10") {
+          const d = S.tour.dernier;
+          brevetJoue(S, j, c, { surpresseur: true });
+          log(S, `Le Surpresseur double l'effet de « ${nomCarte(d.t)} ».`, j);
+          S.tour.dernier = null;
+          lancerEffetBrevet(S, j, d.t, d.n, true);
+        } else {
+          brevetJoue(S, j, c);
+          lancerEffetBrevet(S, j, c.t, null, false);
+        }
+        break;
+      }
+      case "pouvoir": {
+        const v = pouvoirUtilisable(S, j, a.e);
+        if (!v.ok) return { error: v.raison };
+        S.tour.pouvoirs[a.e] = true; S.tour.dernier = null;
+        log(S, `${p.nom} utilise le pouvoir de ${EDIFICES[a.e].nom}.`, j);
+        const k = { "ED-03": "cartographes", "ED-13": "academie", "ED-24": "echange", "ED-28": "urbanisme" }[a.e];
+        if (k) S.pile.push({ k, j, src: EDIFICES[a.e].nom });
+        else S.pile.push({ k: "ciblage", j, quoi: "req", cout: "PC", src: EDIFICES[a.e].nom });
+        break;
+      }
+      case "fin": {
+        if (!S.tour.action) return { error: "Effectuez d'abord votre action (Étendre, Bâtir, Délibérer ou Poser les fondations)." };
+        finTour(S);
+        resoudre(S);
+        return { ok: true };
+      }
+      default: return { error: "Action inconnue." };
+    }
+    resoudre(S);
+    return { ok: true };
+  }
+  // effet d'un Brevet (double : deuxième résolution par le Surpresseur, sans repayer de coût)
+  function lancerEffetBrevet(S, j, t, n, double) {
+    S.tour.dernier = null;
+    const fin = double ? [] : DOUBLABLES.includes(t) ? [{ k: "dernier", t, n: null }] : [];
+    switch (t) {
+      case "BR-03": if (!double) S.tour.pasRecharge = true; S.pile.push({ k: "planisphere", j }, ...fin); break;
+      case "BR-04": {
+        const nb = double ? n : J(S, j).brevets.length;
+        S.pile.push({ k: "sirene", j, n: nb });
+        if (fin.length) fin[0].n = nb;
+        S.pile.push(...fin);
+        break;
+      }
+      case "BR-05": S.pile.push({ k: "telescope", j }); break;
+      case "BR-07": S.pile.push({ k: "echange", j, src: "Carnet de l'Ingénieur" }, ...fin); break;
+      case "BR-09": S.pile.push({ k: "retro", j }, ...fin); break;
+      case "BR-11": S.pile.push({ k: "ciblage", j, quoi: "req", cout: double ? "aucun" : "dom", src: "Ordre de Réquisition" }, ...fin); break;
+      case "BR-12": log(S, "Le Registre des Brevets reste dans la pile de Brevets déposés (bonus de fin de partie).", j); break;
+    }
+  }
+
+  // ------------------------------------------------------------------ informations publiques utiles à l'IA (sans tricher)
+  // probabilité qu'une carte inconnue (pioche ou Frontière cachée non vue) soit une Calamité, du point de vue de j
+  function risqueCalamite(S, j) {
+    const p = J(S, j);
+    let calConnues = S.calDefaussees, inconnues = S.pioche.length;
+    S.frontiere.forEach(s => {
+      if (!s) return;
+      if (s.vis || p.connues.includes(s.c.id)) { if (estCal(s.c.t)) calConnues++; }
+      else inconnues++;
+    });
+    S.joueurs.forEach(q => { if (q.crue) calConnues++; });
+    const calInconnues = Math.max(0, 9 - calConnues);
+    return inconnues ? Math.min(1, calInconnues / inconnues) : 0;
+  }
+  const voitCarte = (S, j, s) => s && (s.vis || J(S, j).connues.includes(s.c.id));
+
+  const IB = {
+    VERSION, SEUIL, DOMAINES, DOM, CALAMITES, BREVETS, EDIFICES, TYPES_POUVOIR, REVELES, DOUBLABLES, POUVOIRS_TOUR, LIMITE_BASE,
+    nouvellePartie, apply, estDom, estCal, estBre, nomCarte, parseCout, rayonnement, imprime, limiteMain, score, bonusFin,
+    cout, couts, paiementValide, paiementAuto, peutAgir, peutRuche, objectifMax, fondationsPossibles, brevetJouable, pouvoirUtilisable,
+    fenetreLibre, ciblesPossibles, risqueCalamite, compacter, voitCarte, panne, actifEd, possede,
+  };
+  if (typeof module !== "undefined" && module.exports) module.exports = IB;
+  else racine.IB = IB;
+})(typeof globalThis !== "undefined" ? globalThis : this);
+</script>
+<script>// Iron Bloom : IA gloutonne et honnête (elle ne lit ni les cartes cachées, ni les mains adverses, ni la défausse).
+// Chaque tour : quelques Brevets et pouvoirs simples, puis Bâtir l'Édifice payable de plus grande valeur,
+// sinon Étendre jusqu'à l'objectif de meilleure espérance (risque de Calamité estimé sur les informations publiques), sinon Délibérer.
+"use strict";
+(function (racine) {
+  const A = typeof module !== "undefined" && module.exports ? require("./engine.js") : racine.IB;
+
+  const PROFILS = {
+    equilibre: { nom: "Équilibrée", audace: 1 },
+    prudent: { nom: "Prudente", audace: 0.7 },
+    audacieux: { nom: "Audacieuse", audace: 1.4 },
+  };
+  const PROFILS_DEFAUT = ["equilibre", "prudent", "audacieux", "equilibre", "prudent", "audacieux"];
+  // valeur d'un Brevet gardé en main (repère pour l'IA, pas une règle)
+  const VAL_BREVET = { "BR-01": 2, "BR-02": 4, "BR-03": 2, "BR-04": 2.5, "BR-05": 0.5, "BR-06": 4, "BR-07": 1.5, "BR-08": 4, "BR-09": 2, "BR-10": 1.5, "BR-11": 2.5, "BR-12": 3 };
+  const profil = (S, j) => PROFILS[S.joueurs[j].profil] || PROFILS[PROFILS_DEFAUT[j % 6]];
+
+  // Édifice visé : meilleur rapport Rayonnement / cartes manquantes
+  function cible(S, j) {
+    const main = S.joueurs[j].main;
+    let best = null;
+    for (const n of [1, 2, 3]) S.plan[n].forEach((s, i) => {
+      const c = A.cout(S, j, n, i, null);
+      const cnt = {}; main.forEach(x => { cnt[x.t] = (cnt[x.t] || 0) + 1; });
+      let manque = c.X;
+      A.DOMAINES.forEach(d => { manque += Math.max(0, c.req[d] - (cnt[d] || 0)); });
+      manque = Math.max(0, manque - (cnt.X || 0));
+      const v = A.EDIFICES[s.e].r / (1 + manque * 1.6);
+      if (!best || v > best.v) best = { n, i, e: s.e, req: c.req, v };
+    });
+    return best;
+  }
+  function valeurs(S, j) {
+    const t = cible(S, j), p = S.joueurs[j];
+    const besoin = t ? Object.assign({}, t.req) : {};
+    const out = new Map();
+    // les cartes utiles à l'Édifice visé valent plus ; la première carte d'un Domaine compte plus que les doublons
+    const tri = p.main.slice().sort((a, b) => a.id - b.id);
+    const vu = {};
+    for (const c of tri) {
+      let v;
+      if (c.t === "X") v = 3.2;
+      else if (A.estBre(c.t)) v = VAL_BREVET[c.t] || 2;
+      else {
+        vu[c.t] = (vu[c.t] || 0) + 1;
+        v = 1 + (besoin[c.t] >= vu[c.t] ? 2 : 0) + (vu[c.t] === 1 ? 0.3 : 0);
+      }
+      out.set(c.id, v);
+    }
+    return out;
+  }
+  function moinsUtiles(S, j, ok, n) {
+    const v = valeurs(S, j);
+    return ok.slice().sort((a, b) => (v.get(a) || 0) - (v.get(b) || 0) || a - b).slice(0, n);
+  }
+  // espérance de cartes gagnées pour chaque objectif d'Étendre
+  function meilleurEtendre(S, j) {
+    const max = A.objectifMax(S);
+    if (!max) return null;
+    const p = S.joueurs[j], q = A.risqueCalamite(S, j);
+    const parade = p.main.some(c => ["BR-02", "BR-08", "BR-06"].includes(c.t) && S.actif === j);
+    let best = null;
+    for (let obj = 1; obj <= max; obj++) {
+      let ev = 0, survie = 1, gagnees = 0;
+      for (let pos = 1; pos <= obj; pos++) {
+        const s = S.frontiere[pos - 1];
+        if (!s) continue;
+        const perte = parade ? 0.6 : Math.min(3.5, p.main.length + gagnees) + 0.5;
+        if (A.voitCarte(S, j, s)) {
+          if (A.estCal(s.c.t)) { ev -= survie * perte; survie = parade ? survie : 0; break; }
+          ev += survie; gagnees++;
+        } else {
+          ev += survie * (1 - q) - survie * q * perte;
+          if (!parade) survie *= 1 - q;
+          gagnees++;
+        }
+      }
+      ev *= 1;
+      if (!best || ev > best.ev) best = { obj, ev };
+    }
+    return best;
+  }
+  function action(o) { return o; }
+
+  // ------------------------------------------------------------------ réponses aux décisions
+  function repondre(S, j) {
+    const W = S.attente, t = W.suite;
+    if (W.type === "cartes") {
+      if (W.identiques) {
+        const v = valeurs(S, j), m = S.joueurs[j].main;
+        const paires = A.DOMAINES.map(d => m.filter(x => x.t === d && W.ok.includes(x.id))).filter(g => g.length >= 2);
+        paires.sort((a, b) => (v.get(a[0].id) + v.get(a[1].id)) - (v.get(b[0].id) + v.get(b[1].id)));
+        return { type: "cartes", ids: [paires[0][0].id, paires[0][1].id] };
+      }
+      return { type: "cartes", ids: moinsUtiles(S, j, W.ok, W.n) };
+    }
+    const o = W.options;
+    const pick = v => ({ type: "choisir", v });
+    if (t.k === "calamite") {
+      const obs = o.find(x => x.v === "observatoire");
+      if (obs) return pick("observatoire");
+      const br = o.filter(x => x.v !== "subir");
+      const lourde = S.joueurs[j].main.length >= 3 || t.ctx.etendre || ["CL-01", "CL-02"].includes(t.c.t);
+      if (br.length && lourde) return pick(br[0].v);
+      return pick("subir");
+    }
+    if (t.k === "ciblage" || t.k === "pillards") {
+      // le Gouverneur qui a le plus de cartes, puis le plus de Rayonnement
+      const best = o.slice().sort((a, b) => S.joueurs[b.v].main.length - S.joueurs[a.v].main.length || A.rayonnement(S, b.v) - A.rayonnement(S, a.v))[0];
+      return pick(best.v);
+    }
+    if (t.k === "etendreReussi" || t.k === "planisphere") {
+      const tg = cible(S, j);
+      const best = o.slice().sort((a, b) => ((tg && tg.req[S.frontiere[b.v].c.t]) || 0) - ((tg && tg.req[S.frontiere[a.v].c.t]) || 0))[0];
+      return pick(best.v);
+    }
+    if (t.k === "echange") {
+      const tg = cible(S, j);
+      const best = o.slice().sort((a, b) => ((tg && tg.req[b.v]) || 0) - ((tg && tg.req[a.v]) || 0))[0];
+      return pick(best.v);
+    }
+    if (t.k === "retro") {
+      const best = o.slice().sort((a, b) => (VAL_BREVET[S.joueurs.flatMap(p => p.brevets).find(x => x.id === b.v).t] || 0) - (VAL_BREVET[S.joueurs.flatMap(p => p.brevets).find(x => x.id === a.v).t] || 0))[0];
+      return pick(best.v);
+    }
+    if (t.k === "urbanisme") {
+      const cal = o.find(x => { const s = S.frontiere[x.v]; return s && s.vis && A.estCal(s.c.t); });
+      return pick((cal || o[o.length - 1]).v);
+    }
+    return pick(o[0].v);
+  }
+
+  // ------------------------------------------------------------------ tour de jeu
+  function batirMeilleur(S, j) {
+    let best = null;
+    for (const n of [1, 2, 3]) S.plan[n].forEach((s, i) => {
+      const ids = A.paiementAuto(S, j, n, i);
+      if (!ids) return;
+      const E = A.EDIFICES[s.e];
+      const prim = S.primaute[E.d] === null ? 1.5 : 0;
+      const v = E.r + prim - ids.length * 0.3;
+      if (!best || v > best.v) best = { n, i, ids, v };
+    });
+    return best;
+  }
+  function decider(S, j) {
+    if (S.attente) return repondre(S, j);
+    const p = S.joueurs[j];
+    const libre = A.fenetreLibre(S) && !S.attente;
+    // Surpresseur juste après un Brevet doublable
+    const sur = p.main.find(c => c.t === "BR-10");
+    if (sur && A.brevetJouable(S, j, sur).ok) return { type: "brevet", id: sur.id };
+    if (libre && ["debut", "avant", "apres"].includes(S.phase)) {
+      const jouer = t => { const c = p.main.find(x => x.t === t); return c && A.brevetJouable(S, j, c).ok ? { type: "brevet", id: c.id } : null; };
+      const essais = [];
+      essais.push(jouer("BR-12"));
+      if (p.brevets.length + 1 >= 2 && p.main.length <= A.limiteMain(S, j) - 2) essais.push(jouer("BR-04"));
+      if (S.joueurs.some((q, k) => k !== j && q.brevets.length)) essais.push(jouer("BR-09"));
+      if (A.ciblesPossibles(S, j, "dom").length && p.main.filter(x => A.estDom(x.t)).length >= 3) essais.push(jouer("BR-11"));
+      if (!S.tour.action && [0, 1].some(i => S.frontiere[i] && S.frontiere[i].vis && A.estDom(S.frontiere[i].c.t))) essais.push(jouer("BR-03"));
+      const a = essais.find(Boolean);
+      if (a) return a;
+    }
+    // pouvoirs « Une fois par tour » simples
+    if (["debut", "avant", "apres"].includes(S.phase)) {
+      if (A.pouvoirUtilisable(S, j, "ED-17").ok && p.main.filter(x => x.t === "P" || x.t === "C").length >= 2) return { type: "pouvoir", e: "ED-17" };
+      if (A.pouvoirUtilisable(S, j, "ED-13").ok && p.main.length >= 5) return { type: "pouvoir", e: "ED-13" };
+      if (!S.tour.action && A.pouvoirUtilisable(S, j, "ED-28").ok && [0, 1].some(i => S.frontiere[i] && A.estCal(S.frontiere[i].c.t))) return { type: "pouvoir", e: "ED-28" };
+      if (!S.tour.action && A.pouvoirUtilisable(S, j, "ED-03").ok) return { type: "pouvoir", e: "ED-03" };
+    }
+    if (A.peutAgir(S)) {
+      const b = batirMeilleur(S, j);
+      if (b) return { type: "batir", n: b.n, i: b.i, ids: b.ids };
+      const e = meilleurEtendre(S, j);
+      if (e && e.ev * profil(S, j).audace >= 0.8) return { type: "etendre", obj: e.obj };
+      return { type: "deliberer" };
+    }
+    if (A.peutRuche(S)) {
+      // l'action supplémentaire se fait sur la Frontière glissée (docs/decisions.md)
+      const V = JSON.parse(JSON.stringify(S)); A.compacter(V);
+      const e = meilleurEtendre(V, j);
+      if (e && e.ev >= 0.8) return { type: "etendre", obj: e.obj };
+      return { type: "deliberer" };
+    }
+    return action({ type: "fin" });
+  }
+
+  const IA = { decider, PROFILS, PROFILS_DEFAUT, cible, meilleurEtendre };
+  if (typeof module !== "undefined" && module.exports) module.exports = IA;
+  else racine.IBIA = IA;
+})(typeof globalThis !== "undefined" ? globalThis : this);
+</script>
+<script>// Iron Bloom : interface locale (un seul écran, 2 à 6 Gouverneurs humains ou IA).
+// Dépend de IB (src/engine.js), IBIA (src/ia.js), VERSIONS et LIVRET (fournis par tools/build.py).
+"use strict";
+(() => {
+  const A = IB, IA = IBIA;
+  const CLE = "iron-bloom-partie", CLE_CFG = "iron-bloom-config", CLE_VIT = "iron-bloom-vitesse";
+  const COUL = ["#4f7fd9", "#d9532f", "#e2a72e", "#38a86f", "#a06ad6", "#c9c0ad"];
+  const NOMS_COUL = ["Cobalt", "Vermillon", "Ambre", "Émeraude", "Améthyste", "Ivoire"];
+  const nomAuto = n => /^(IA|Gouverneur) (Cobalt|Vermillon|Ambre|Émeraude|Améthyste|Ivoire)$/.test(n) || /^Joueur \d$/.test(n);
+  function normaliserNoms(c) { c.joueurs.forEach((p, j) => { if (!p.nom || nomAuto(p.nom)) p.nom = (p.ia ? "IA " : "Gouverneur ") + NOMS_COUL[j]; }); return c; }
+  const VITESSES = { normale: 700, rapide: 220 };
+  const ROMAIN = { 1: "I", 2: "II", 3: "III" };
+  const PHASES = { debut: "début de tour", avant: "avant l'action", action: "action", apres: "après l'action" };
+
+  let S = null;
+  const UI = { ecran: "accueil", modal: null, mode: null, slot: null, multi: [], sel: null, pretPour: null, iaPrevue: false, vitesse: lireLS(CLE_VIT) || "normale", info: null, chaud: false, surp: false, cfg: null };
+
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  function lireLS(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function ecrireLS(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* stockage indisponible */ } }
+  function sauver() { if (S) ecrireLS(CLE, JSON.stringify(S)); }
+  function charger() { try { const s = JSON.parse(lireLS(CLE)); return s && s.v === A.VERSION ? s : null; } catch (e) { return null; } }
+
+  const J = j => S.joueurs[j];
+  const humain = j => j !== null && j !== undefined && J(j) && !J(j).ia;
+  const nbHumains = () => S.joueurs.filter(p => !p.ia).length;
+  const qui = () => (S.attente ? S.attente.j : S.actif);
+  const tag = j => `<span class="tagj" style="--cj:${COUL[j]}"><i></i>${esc(J(j).nom)}${J(j).ia ? '<em class="ia">IA</em>' : ""}</span>`;
+  // main affichée : celle du joueur humain qui doit décider ; sinon, s'il n'y a qu'un humain, la sienne (lecture seule)
+  function mainVisible() {
+    if (!S) return null;
+    const q = qui();
+    if (S.etape === "fin") return nbHumains() === 1 ? S.joueurs.findIndex(p => !p.ia) : null;
+    if (humain(q)) return nbHumains() > 1 && UI.pretPour !== q ? null : q;
+    if (nbHumains() === 1) return S.joueurs.findIndex(p => !p.ia);
+    return null;
+  }
+  const doitPasser = () => S && S.etape === "jeu" && humain(qui()) && nbHumains() > 1 && UI.pretPour !== qui();
+  const aMoi = () => { const v = mainVisible(); return v !== null && v === qui() && humain(v); };
+
+  // ------------------------------------------------------------------ cartes
+  const symCarte = t => (A.estDom(t) || t === "X" ? A.DOM[t].sym : A.estCal(t) ? "☄" : "⚙");
+  const classeCarte = t => (A.estDom(t) ? "dom d-" + t : t === "X" ? "dom d-X" : A.estCal(t) ? "cal" : "bre");
+  function carteHTML(c, o = {}) {
+    const t = c.t;
+    const attr = o.a ? `data-a="${o.a}" data-v="${o.v !== undefined ? o.v : c.id}"` : "";
+    return `<div class="carte ${classeCarte(t)} ${o.cls || ""}" ${attr} data-info="c:${t}" title="${esc(A.nomCarte(t))}">
+      <span class="sym">${symCarte(t)}</span><span class="nom">${esc(A.nomCarte(t))}</span>${o.badge ? `<span class="badge">${o.badge}</span>` : ""}</div>`;
+  }
+  const dos = (o = {}) => `<div class="carte dos ${o.cls || ""}" ${o.a ? `data-a="${o.a}" data-v="${o.v}"` : ""}><span class="sym">✿</span><span class="nom">Terre inexplorée</span></div>`;
+  function coutHTML(cout) { return cout.split(" ").map(x => `<span class="pip d-${x.slice(-1)}" title="${A.DOM[x.slice(-1)].nom}">${x.slice(0, -1)}${A.DOM[x.slice(-1)].sym}</span>`).join(""); }
+  function edificeHTML(e, o = {}) {
+    const E = A.EDIFICES[e];
+    return `<div class="edifice d-${E.d} ${o.cls || ""}" data-info="e:${e}" ${o.a ? `data-a="${o.a}" data-v="${o.v}"` : ""}>
+      <div class="ed-haut"><span class="niv">${ROMAIN[E.n]}</span><span class="ed-nom">${esc(E.nom)}</span><span class="ray" title="Rayonnement">${E.r}</span></div>
+      <div class="ed-cout">${coutHTML(E.cout)}</div>
+      <div class="ed-type">${A.DOM[E.d].sym} ${A.TYPES_POUVOIR[E.type]}</div>${o.extra || ""}</div>`;
+  }
+  function infoCarte(t) {
+    if (A.estDom(t)) return `<h4><span class="pastille d-${t}">${A.DOM[t].sym}</span>${A.DOM[t].nom}</h4><p>Carte Domaine. Sert à payer les Édifices (et à poser des fondations).</p>`;
+    if (t === "X") return `<h4><span class="pastille d-X">✦</span>Vapeur</h4><p>Remplace n'importe quelle carte Domaine pour <b>payer un coût</b>. Ne compte pas comme un type de Domaine pour les effets. Ne peut pas être posée en fondations.</p>`;
+    if (A.estCal(t)) return `<h4><span class="pastille cal">☄</span>${esc(A.CALAMITES[t].nom)}</h4><p class="muted">Calamité · ${t}</p><p>${esc(A.CALAMITES[t].txt)}</p>`;
+    const B = A.BREVETS[t];
+    return `<h4><span class="pastille bre">⚙</span>${esc(B.nom)}</h4><p class="muted">Brevet · ${t} · ${esc(B.fen)}</p><p>${esc(B.txt)}</p>`;
+  }
+  function infoEdifice(e) {
+    const E = A.EDIFICES[e];
+    let qui = "";
+    if (S) { const k = S.joueurs.findIndex(p => p.edifices.includes(e)); if (k >= 0) qui = `<p>Bâti par ${tag(k)}</p>`; }
+    return `<h4><span class="pastille d-${E.d}">${A.DOM[E.d].sym}</span>${esc(E.nom)}</h4>
+      <p class="muted">${e} · ${A.DOM[E.d].nom} · niveau ${ROMAIN[E.n]} · ${E.r} Rayonnement</p>
+      <p>Coût : ${coutHTML(E.cout)}</p><p><b>${A.TYPES_POUVOIR[E.type]}</b> : ${esc(E.txt)}</p>${qui}`;
+  }
+  function contenuInfo(k) {
+    if (!k) return `<p class="muted">Survolez une carte ou un Édifice pour lire son effet.</p>`;
+    const [type, v] = [k.slice(0, 1), k.slice(2)];
+    return type === "e" ? infoEdifice(v) : infoCarte(v);
+  }
+
+  // ------------------------------------------------------------------ accueil
+  const ORNEMENT = `<svg class="ornement" viewBox="0 0 200 200" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="3">
+      <circle cx="100" cy="100" r="46"/><circle cx="100" cy="100" r="18"/>
+      ${Array.from({ length: 12 }, (_, i) => `<rect x="94" y="40" width="12" height="16" rx="2" transform="rotate(${i * 30} 100 100)"/>`).join("")}
+      ${Array.from({ length: 6 }, (_, i) => `<path d="M100 100 C 118 70, 150 62, 168 76 C 150 84, 128 92, 100 100 Z" transform="rotate(${i * 60} 100 100)" opacity=".75"/>`).join("")}
+    </g></svg>`;
+  function pageAccueil() {
+    const enCours = S && S.etape !== "fin";
+    const btn = (a, v, t, prim) => `<button class="btn-noble ${prim ? "prim" : ""}" data-a="${a}" ${v ? `data-v="${v}"` : ""}>${t}</button>`;
+    return `<div class="accueil">${ORNEMENT}
+      <h1 class="titre-accueil">Iron Bloom</h1>
+      <p class="sous-titre">Étendez · Bâtissez · Rayonnez</p>
+      <p class="pitch">Un continent neuf, six cités rivales. Gouverneur, poussez votre Frontière, bâtissez des Édifices et faites de votre cité la plus rayonnante du continent.</p>
+      <nav class="menu-accueil">
+        <div class="ligne-menu">${enCours ? btn("reprendre", "", "Reprendre la partie", true) : ""}${btn("modal", "nouvelle", "Nouvelle partie", !enCours)}</div>
+        <div class="ligne-menu secondaire">${btn("modal", "regles", "Règles")}${btn("modal", "cartes", "Les 107 cartes")}${btn("modal", "versions", "Nouveautés")}</div>
+      </nav>
+      <p class="version-accueil">Prototype v${A.VERSION} · titre provisoire</p></div>`;
+  }
+
+  // ------------------------------------------------------------------ écran de jeu
+  function squelette() {
+    $("#app").innerHTML = `<div class="ecran-jeu">
+      <header class="barre-haut" id="haut"></header>
+      <aside class="col-g" id="gauche"></aside>
+      <main class="col-c" id="centre"></main>
+      <aside class="col-d" id="droite"></aside>
+      <footer class="barre-bas" id="bas"></footer>
+    </div><div id="modale"></div><div id="toast"></div>`;
+  }
+  function rendreHaut() {
+    const fin = S.finDeclenchee !== null ? `<span class="alerte">Dernier tour de table (déclenché par ${esc(J(S.finDeclenchee).nom)})</span>` : `<span class="muted">Fin de partie à ${A.SEUIL} Rayonnement</span>`;
+    $("#haut").innerHTML = `<div class="logo">IRON BLOOM <small>v${A.VERSION}</small></div>
+      <div class="haut-info"><span>Tour ${S.tourNo}</span>${S.etape === "fin" ? "<span>Partie terminée</span>" : `<span>Au tour de ${tag(S.actif)}</span>${S.attente && S.attente.j !== S.actif ? `<span>· décision de ${tag(S.attente.j)}</span>` : ""}`}${fin}</div>
+      <div class="haut-outils"><button data-a="vitesse" title="Vitesse des IA">IA : ${UI.vitesse}</button><button data-a="modal" data-v="regles">Règles</button><button data-a="modal" data-v="cartes">Cartes</button><button data-a="modal" data-v="journal">Journal</button><button data-a="accueil">Accueil</button></div>`;
+  }
+  function statuts(j) {
+    const p = J(j), s = [];
+    if (p.crue) s.push(`<span class="statut" data-info="c:CL-01">☄ Crue : +1 carte au prochain Édifice</span>`);
+    if (p.sabotage) s.push(`<span class="statut" data-info="c:CL-05">☄ Sabotage : limite 5</span>`);
+    if (S.panne === j) s.push(`<span class="statut" data-info="c:CL-02">☄ Panne Générale (jusqu'à son tour)</span>`);
+    return s.join("");
+  }
+  function rendreGauche() {
+    const lignes = S.joueurs.map((p, j) => {
+      const r = A.rayonnement(S, j), prim = A.DOMAINES.filter(d => S.primaute[d] === j);
+      const par = {};
+      p.edifices.forEach(e => { const d = A.EDIFICES[e].d; (par[d] = par[d] || []).push(e); });
+      return `<div class="gouv ${j === S.actif ? "actif" : ""}" style="--cj:${COUL[j]}">
+        <div class="gouv-tete">${tag(j)}<span class="ray-tot" title="Rayonnement (valeur imprimée + jetons)">${r}</span></div>
+        <div class="jauge"><i style="width:${Math.min(100, r / A.SEUIL * 100)}%"></i></div>
+        <div class="gouv-info"><span title="Cartes en main">🂠 ${p.main.length}</span><span title="Jetons de Rayonnement">✺ ${p.jetons}</span><span title="Brevets déposés : ${esc(p.brevets.map(b => A.nomCarte(b.t)).join(", ") || "aucun")}">⚙ ${p.brevets.length}</span><span title="Limite de main">✋ ${A.limiteMain(S, j)}</span>
+          ${prim.map(d => `<span class="jeton-prim d-${d}" title="Primauté ${A.DOM[d].nom}">${A.DOM[d].sym}</span>`).join("")}</div>
+        ${statuts(j)}
+        <div class="gouv-ed">${A.DOMAINES.filter(d => par[d]).map(d => par[d].map(e => `<span class="mini-ed d-${d}" data-info="e:${e}">${A.DOM[d].sym} ${esc(A.EDIFICES[e].nom)} <b>${A.EDIFICES[e].r}</b></span>`).join("")).join("")}</div>
+        ${p.brevets.length ? `<div class="gouv-br">${p.brevets.map(b => `<span class="mini-br" data-info="c:${b.t}">⚙ ${esc(A.nomCarte(b.t))}</span>`).join("")}</div>` : ""}
+      </div>`;
+    }).join("");
+    $("#gauche").innerHTML = `<h3>Gouverneurs</h3>${lignes}`;
+  }
+  function rendreCentre() {
+    const v = mainVisible(), monTour = aMoi() && !S.attente && v === S.actif;
+    const rows = [3, 2, 1].map(n => {
+      const slots = S.plan[n].map((s, i) => {
+        const fond = s.fond ? `<div class="fond" style="--cj:${COUL[s.fond.j]}">Fondations de ${esc(J(s.fond.j).nom)} : ${s.fond.cartes.map(c => `<span class="pip d-${c.t}">${A.DOM[c.t].sym}</span>`).join("")}</div>` : "";
+        const choisi = UI.slot && UI.slot.n === n && UI.slot.i === i;
+        return edificeHTML(s.e, { a: monTour && A.peutAgir(S) ? "slot" : null, v: n + ":" + i, cls: (choisi ? "choisi " : "") + (monTour && A.peutAgir(S) ? "cliquable" : ""), extra: fond });
+      }).join("");
+      return `<div class="rangee"><div class="rangee-lbl">Niveau ${ROMAIN[n]}<small>${S.paquets[n].length} en paquet</small></div><div class="rangee-eds">${slots || '<span class="muted">Plus d\'Édifice</span>'}</div></div>`;
+    }).join("");
+    const etendre = UI.mode === "etendre" && monTour;
+    const front = S.frontiere.map((s, i) => {
+      const pos = `<span class="pos">${i + 1}</span>`;
+      const clic = etendre && i < A.objectifMax(S) ? { a: "etendre", v: i + 1 } : {};
+      let h;
+      if (!s) h = `<div class="carte vide" ${clic.a ? `data-a="etendre" data-v="${i + 1}"` : ""}><span class="nom">—</span></div>`;
+      else if (s.vis) h = carteHTML(s.c, Object.assign({}, clic, { v: clic.v }));
+      else if (v !== null && J(v).connues.includes(s.c.id)) h = carteHTML(s.c, Object.assign({ cls: "vue-secrete", badge: "vue" }, clic));
+      else h = dos(Object.assign({}, clic));
+      return `<div class="slot-front ${etendre && i < A.objectifMax(S) ? "cible" : ""}">${pos}${h}</div>`;
+    }).join("");
+    const top = S.defausse[S.defausse.length - 1];
+    $("#centre").innerHTML = `<section class="plan"><h3>Plan Directeur</h3>${rows}</section>
+      <section class="frontiere"><h3>La Frontière ${etendre ? '<span class="aide">Choisissez votre objectif (définitif)</span>' : ""}</h3>
+        <div class="ligne-front"><div class="slots">${front}</div>
+          <div class="tas"><div class="tas-pile">${dos()}<span>Pioche : ${S.pioche.length}</span></div>
+          <div class="tas-pile">${top ? carteHTML(top) : '<div class="carte vide"><span class="nom">—</span></div>'}<span>Défausse : ${S.defausse.length}</span></div></div></div></section>`;
+  }
+  function rendreDroite() {
+    const prim = A.DOMAINES.map(d => `<div class="prim-l"><span class="pastille d-${d}">${A.DOM[d].sym}</span>${A.DOM[d].nom}<span>${S.primaute[d] === null ? '<span class="muted">libre</span>' : tag(S.primaute[d])}</span></div>`).join("");
+    const jl = S.journal.slice(-14).map(e => `<p style="--cj:${e.j !== null ? COUL[e.j] : "transparent"}">${esc(e.txt)}</p>`).join("");
+    $("#droite").innerHTML = `<h3>Primautés</h3><div class="prims">${prim}</div>
+      <h3>Détail</h3><div class="info" id="info">${contenuInfo(UI.info)}</div>
+      <h3>Journal</h3><div class="journal court">${jl}</div>`;
+    const j = $(".journal.court"); if (j) j.scrollTop = j.scrollHeight;
+  }
+
+  // ------------------------------------------------------------------ barre du bas : main et actions
+  function selectionnable(c) {
+    const W = S.attente;
+    if (W && W.type === "cartes") return W.ok.includes(c.id);
+    if (UI.mode === "batir") return A.estDom(c.t) || c.t === "X";
+    if (UI.mode === "fondations") { const ok = A.fondationsPossibles(S, S.actif, UI.slot.n, UI.slot.i) || []; return ok.some(x => x.id === c.id); }
+    return false;
+  }
+  function rendreBas() {
+    const v = mainVisible();
+    if (v === null) { $("#bas").innerHTML = `<div class="main-cachee">${S.etape === "fin" ? "" : `Main de ${tag(qui())} : cachée`}</div>`; return; }
+    const p = J(v), W = S.attente, moi = aMoi();
+    const multi = moi && ((W && W.type === "cartes") || UI.mode === "batir" || UI.mode === "fondations");
+    const cartes = p.main.slice().sort((a, b) => ordre(a.t) - ordre(b.t) || a.id - b.id).map(c => {
+      if (multi) {
+        const ok = selectionnable(c);
+        return carteHTML(c, { a: ok ? "multi" : null, cls: (ok ? "jouable " : "terne ") + (UI.multi.includes(c.id) ? "choisie" : "") });
+      }
+      const jouable = moi && !W && A.estBre(c.t) && A.brevetJouable(S, v, c).ok;
+      return carteHTML(c, { a: moi ? "sel" : null, cls: (jouable ? "jouable " : "") + (UI.sel === c.id ? "choisie" : "") });
+    }).join("");
+    $("#bas").innerHTML = `<div class="main-tete">${moi ? "Votre main" : "Main de " + esc(p.nom) + " (lecture seule)"} · ${p.main.length} carte${p.main.length > 1 ? "s" : ""} · limite ${A.limiteMain(S, v)}</div>
+      <div class="bas-corps"><div class="main">${cartes || '<span class="muted">Main vide</span>'}</div><div class="actions">${moi ? panneauActions(v) : ""}</div></div>`;
+  }
+  const ordre = t => (A.estDom(t) ? A.DOMAINES.indexOf(t) : t === "X" ? 5 : 6 + Number(t.slice(3)));
+  function panneauActions(j) {
+    const W = S.attente;
+    if (W && W.type === "cartes") {
+      return `<div class="consigne">${esc(W.titre)}</div><div class="ligne-btn"><span class="compte">${UI.multi.length} / ${W.n}</span><button class="primaire" data-a="valider-cartes" ${UI.multi.length === W.n ? "" : "disabled"}>Valider</button></div>`;
+    }
+    if (W) return `<div class="consigne">${esc(W.titre)}</div>`;
+    if (S.etape !== "jeu" || j !== S.actif) return "";
+    if (UI.mode === "batir") return panneauBatir(j);
+    if (UI.mode === "fondations") return panneauFondations(j);
+    if (UI.mode === "etendre") return `<div class="consigne">Étendre : jusqu'à quelle position ?</div><div class="ligne-btn">${Array.from({ length: A.objectifMax(S) }, (_, i) => `<button data-a="etendre" data-v="${i + 1}">${i + 1}</button>`).join("")}<button data-a="annuler">Annuler</button></div>`;
+    const out = [];
+    const fen = `Fenêtre : ${PHASES[S.phase]}${A.fenetreLibre(S) ? " (Brevet possible)" : ["debut", "avant", "apres"].includes(S.phase) ? " (Brevet déjà joué)" : ""}`;
+    out.push(`<div class="consigne">${fen}</div>`);
+    if (UI.sel) {
+      const c = J(j).main.find(x => x.id === UI.sel);
+      if (c && A.estBre(c.t)) {
+        const r = A.brevetJouable(S, j, c);
+        out.push(`<div class="ligne-btn"><button class="primaire" data-a="brevet" data-v="${c.id}" ${r.ok ? "" : "disabled"}>Jouer « ${esc(A.nomCarte(c.t))} »</button>${r.ok ? "" : `<span class="muted">${esc(r.raison)}</span>`}</div>`);
+      }
+    }
+    if (A.peutAgir(S)) {
+      out.push(`<div class="ligne-btn"><button class="primaire" data-a="mode-etendre" ${A.objectifMax(S) ? "" : "disabled"}>Étendre…</button><button class="primaire" data-a="deliberer">Délibérer</button></div>
+        <p class="muted aide">Pour Bâtir ou Poser les fondations : cliquez un Édifice du Plan Directeur.</p>`);
+    } else if (A.peutRuche(S)) {
+      out.push(`<div class="consigne">La Ruche Industrielle : action supplémentaire (facultative)</div><div class="ligne-btn"><button data-a="mode-etendre">Étendre…</button><button data-a="deliberer">Délibérer</button></div>`);
+    }
+    const pouvoirs = J(j).edifices.filter(e => A.POUVOIRS_TOUR.includes(e));
+    if (pouvoirs.length) out.push(`<div class="ligne-btn pouvoirs">${pouvoirs.map(e => { const r = A.pouvoirUtilisable(S, j, e); return `<button data-a="pouvoir" data-v="${e}" data-info="e:${e}" ${r.ok ? "" : `disabled title="${esc(r.raison)}"`}>⟳ ${esc(A.EDIFICES[e].nom)}</button>`; }).join("")}</div>`);
+    if (S.tour.action) out.push(`<div class="ligne-btn"><button class="primaire fin" data-a="fin">Terminer le tour</button></div>`);
+    return out.join("");
+  }
+  function panneauBatir(j) {
+    const { n, i } = UI.slot, s = S.plan[n][i], E = A.EDIFICES[s.e];
+    const cs = A.couts(S, j, n, i);
+    const fmt = c => A.DOMAINES.filter(d => c.req[d] > 0).map(d => `<span class="pip d-${d}">${c.req[d]}${A.DOM[d].sym}</span>`).join("") + (c.X ? `<span class="pip d-X">+${c.X} au choix</span>` : "") || "rien";
+    const coutTxt = cs.length > 1 ? cs.map(c => `<div>Grande Banque −1 ${A.DOM[c.banque].nom} : ${fmt(c)}</div>`).join("") : `<div>${fmt(cs[0])}</div>`;
+    const det = cs[0].det.filter(x => !/Grande Banque/.test(x));
+    const ch = J(j).main.find(x => x.t === "BR-01"), su = J(j).main.find(x => x.t === "BR-10");
+    const chOk = ch && !S.tour.fen.action;
+    return `<div class="consigne">Bâtir ${esc(E.nom)} (${E.r} Rayonnement)</div>
+      <div class="cout-final">Coût : ${coutTxt}${det.length ? `<div class="muted">${det.map(esc).join(" · ")}</div>` : ""}</div>
+      ${chOk ? `<label class="option"><input type="checkbox" data-a="chaud" ${UI.chaud ? "checked" : ""}> Jouer la Chaudière Haute Pression (un Domaine compte double)</label>` : ""}
+      ${chOk && UI.chaud && su ? `<label class="option"><input type="checkbox" data-a="surp" ${UI.surp ? "checked" : ""}> + Surpresseur (un 2e Domaine compte double)</label>` : ""}
+      <div class="ligne-btn"><span class="compte">${UI.multi.length} carte${UI.multi.length > 1 ? "s" : ""}</span><button data-a="auto">Sélection auto</button><button class="primaire" data-a="batir" ${UI.multi.length || !cs.some(c => A.DOMAINES.some(d => c.req[d]) || c.X) ? "" : "disabled"}>Bâtir</button><button data-a="annuler">Annuler</button></div>
+      ${A.fondationsPossibles(S, j, n, i) ? `<div class="ligne-btn"><button data-a="mode-fondations">Poser les fondations ici plutôt</button></div>` : ""}`;
+  }
+  function panneauFondations(j) {
+    const { n, i } = UI.slot, E = A.EDIFICES[S.plan[n][i].e];
+    return `<div class="consigne">Poser les fondations sur ${esc(E.nom)} : 1 ou 2 cartes Domaine de son coût (${coutHTML(E.cout)})</div>
+      <div class="ligne-btn"><span class="compte">${UI.multi.length} / 2</span><button class="primaire" data-a="fondations" ${UI.multi.length >= 1 && UI.multi.length <= 2 ? "" : "disabled"}>Poser</button><button data-a="mode-batir">Bâtir plutôt</button><button data-a="annuler">Annuler</button></div>`;
+  }
+
+  // ------------------------------------------------------------------ fenêtres
+  function modale() {
+    const m = UI.modal;
+    const fermer = '<button class="fermer" data-a="fermer" aria-label="Fermer">✕</button>';
+    if (m === "nouvelle") return fenetreNouvelle();
+    if (m === "regles") return `<div class="voile" data-a="fermer"><div class="fenetre large livret">${fermer}${LIVRET}</div></div>`;
+    if (m === "cartes") return `<div class="voile" data-a="fermer"><div class="fenetre large">${fermer}${catalogue()}</div></div>`;
+    if (m === "versions") return `<div class="voile" data-a="fermer"><div class="fenetre large">${fermer}<h2>Nouveautés</h2>${VERSIONS.map(v => `<h4>Version ${v.v}</h4><ul>${v.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>`).reverse().join("")}</div></div>`;
+    if (m === "journal" && S) return `<div class="voile" data-a="fermer"><div class="fenetre large">${fermer}<h2>Journal</h2><div class="journal">${S.journal.map(e => `<p style="--cj:${e.j !== null ? COUL[e.j] : "transparent"}">${esc(e.txt)}</p>`).join("")}</div></div></div>`;
+    if (!S || UI.ecran !== "jeu") return "";
+    if (S.etape === "fin" && m !== "vu") return fenetreFin();
+    if (doitPasser()) {
+      const q = qui(), W = S.attente;
+      return `<div class="voile opaque"><div class="fenetre passage" style="--cj:${COUL[q]}"><div class="blason"></div><h2>${W && q !== S.actif ? "Décision de" : "Au tour de"} ${esc(J(q).nom)}</h2>
+        ${W ? `<p>${esc(W.titre)}</p>` : ""}<p class="muted">Les autres joueurs détournent les yeux : la main va s'afficher.</p><button class="primaire" data-a="pret">Je suis prêt</button></div></div>`;
+    }
+    const W = S.attente;
+    if (W && W.type === "choix" && aMoi()) {
+      const cal = W.calamite ? `<div class="cal-pop">${carteHTML({ t: W.calamite, id: 0 })}</div>` : "";
+      return `<div class="voile"><div class="fenetre">${cal}<h2>${esc(W.titre)}</h2>${W.prive ? '<p class="muted">Consultation privée de la défausse.</p>' : ""}
+        <div class="options">${W.options.map((o, k) => `<button class="${k === 0 && W.calamite ? "" : "primaire"}" data-a="choisir" data-v="${k}">${esc(o.lbl)}</button>`).join("")}</div></div></div>`;
+    }
+    return "";
+  }
+  function fenetreFin() {
+    const cl = S.joueurs.map((p, j) => j).sort((a, b) => S.scores[b].total - S.scores[a].total);
+    const lignes = cl.map(j => { const s = S.scores[j]; return `<tr class="${S.gagnants.includes(j) ? "gagnant" : ""}"><td>${tag(j)}</td><td>${s.imprime}</td><td>${s.jetons}</td><td>${s.bonus.map(b => `${esc(b.lbl)} +${b.v}`).join("<br>") || "—"}</td><td><b>${s.total}</b></td></tr>`; }).join("");
+    return `<div class="voile"><div class="fenetre large victoire"><h2>${S.gagnants.map(g => esc(J(g).nom)).join(" et ")} ${S.gagnants.length > 1 ? "partagent la victoire" : "l'emporte"} !</h2>
+      <p>${S.gagnants.length > 1 ? "Leurs cités deviennent" : "Sa cité devient"} la cité prépondérante du continent.</p>
+      <table class="scores"><thead><tr><th>Gouverneur</th><th>Édifices</th><th>Jetons</th><th>Bonus de fin</th><th>Total</th></tr></thead><tbody>${lignes}</tbody></table>
+      <div class="ligne-btn"><button class="primaire" data-a="modal" data-v="nouvelle">Nouvelle partie</button><button data-a="voir">Voir la table</button><button data-a="accueil">Accueil</button></div></div></div>`;
+  }
+  function catalogue() {
+    const eds = [1, 2, 3].map(n => `<h3>Édifices de niveau ${ROMAIN[n]}</h3><div class="legende">${Object.keys(A.EDIFICES).filter(e => A.EDIFICES[e].n === n).map(e => `<div>${infoEdifice(e)}</div>`).join("")}</div>`).join("");
+    return `<h2>Les 107 cartes</h2><p class="muted">Liste v1.1 : 50 cartes Domaine (5 × 10), 6 Vapeur, 9 Calamités, 12 Brevets (pioche principale de 77 cartes) et 30 Édifices.</p>
+      <h3>Domaines</h3><div class="legende">${A.DOMAINES.concat("X").map(d => `<div>${infoCarte(d)}<p class="muted">× ${d === "X" ? 6 : 10}</p></div>`).join("")}</div>
+      ${eds}
+      <h3>Brevets</h3><div class="legende">${Object.keys(A.BREVETS).map(t => `<div>${infoCarte(t)}</div>`).join("")}</div>
+      <h3>Calamités du Continent</h3><div class="legende">${Object.keys(A.CALAMITES).map(t => `<div>${infoCarte(t)}</div>`).join("")}</div>`;
+  }
+  function lireCfg() {
+    try { const c = JSON.parse(lireLS(CLE_CFG)); if (c && c.joueurs) return normaliserNoms(c); } catch (e) { /* rien */ }
+    return normaliserNoms({ n: 4, joueurs: [{ ia: false }, { ia: true }, { ia: true }, { ia: true }, { ia: true }, { ia: true }] });
+  }
+  function fenetreNouvelle() {
+    const c = UI.cfg || (UI.cfg = lireCfg());
+    while (c.joueurs.length < 6) c.joueurs.push({ ia: true });
+    normaliserNoms(c);
+    const profils = Object.entries(IA.PROFILS);
+    const lignes = c.joueurs.slice(0, c.n).map((p, j) => `<div class="ligne-j" style="--cj:${COUL[j]}"><span class="blason petit"></span>
+      <input type="text" maxlength="18" value="${esc(p.nom)}" data-nom="${j}" aria-label="Nom du Gouverneur ${j + 1}">
+      <div class="bascule"><button class="${!p.ia ? "on" : ""}" data-a="cfg-ia" data-v="${j}:0">Humain</button><button class="${p.ia ? "on" : ""}" data-a="cfg-ia" data-v="${j}:1">IA</button></div>
+      ${p.ia ? `<select data-profil="${j}" aria-label="Profil de l'IA">${profils.map(([k, d]) => `<option value="${k}" ${(p.profil || IA.PROFILS_DEFAUT[j]) === k ? "selected" : ""}>${d.nom}</option>`).join("")}</select>` : ""}</div>`).join("");
+    return `<div class="voile"><div class="fenetre large"><button class="fermer" data-a="fermer" aria-label="Fermer">✕</button><h2>Nouvelle partie</h2>
+      <h4>Nombre de Gouverneurs</h4><div class="bascule grande">${[2, 3, 4, 5, 6].map(n => `<button class="${c.n === n ? "on" : ""}" data-a="cfg-n" data-v="${n}">${n}</button>`).join("")}</div>
+      <h4>Gouverneurs</h4><div class="pilotes">${lignes}</div>
+      <p class="muted">Profils d'IA : Prudente étend moins loin, Audacieuse prend plus de risques à la Frontière. Le premier joueur est tiré au hasard.</p>
+      <div class="ligne-btn"><button class="primaire" data-a="lancer">Fonder les cités</button></div></div></div>`;
+  }
+
+  // ------------------------------------------------------------------ rendu général
+  function rendu() {
+    const app = $("#app");
+    if (UI.ecran === "accueil" || !S) { app.innerHTML = pageAccueil() + `<div id="modale">${modale()}</div><div id="toast"></div>`; return; }
+    if (!$(".ecran-jeu")) squelette();
+    if (S.attente && S.attente.type === "cartes" && UI.mode) { UI.mode = null; UI.slot = null; }
+    rendreHaut(); rendreGauche(); rendreCentre(); rendreDroite(); rendreBas();
+    $("#modale").innerHTML = modale();
+    sauver();
+    planifierIA();
+  }
+
+  // ------------------------------------------------------------------ IA
+  function planifierIA() {
+    if (UI.iaPrevue || !S || UI.ecran !== "jeu" || S.etape !== "jeu" || (UI.modal && UI.modal !== "vu")) return;
+    const q = qui();
+    if (humain(q)) return;
+    UI.iaPrevue = true;
+    setTimeout(() => {
+      UI.iaPrevue = false;
+      if (!S || UI.ecran !== "jeu" || S.etape !== "jeu" || (UI.modal && UI.modal !== "vu")) return;
+      const k = qui();
+      if (humain(k)) return rendu();
+      const a = IA.decider(S, k);
+      const r = A.apply(S, k, a);
+      if (r.error) {
+        console.warn("IA", r.error, a);
+        if (S.attente) { const W = S.attente; A.apply(S, k, W.type === "cartes" ? { type: "cartes", ids: W.ok.slice(0, W.n) } : { type: "choisir", v: W.options[0].v }); }
+        else if (A.apply(S, k, { type: "fin" }).error) A.apply(S, k, { type: "deliberer" });
+      }
+      rendu();
+    }, S.attente ? VITESSES[UI.vitesse] * 0.6 : VITESSES[UI.vitesse]);
+  }
+
+  function toast(m) {
+    const t = $("#toast");
+    if (!t) return;
+    t.textContent = m; t.className = "visible";
+    clearTimeout(toast.t); toast.t = setTimeout(() => { t.className = ""; }, 3000);
+  }
+
+  // ------------------------------------------------------------------ actions humaines
+  function reinit() { UI.mode = null; UI.slot = null; UI.multi = []; UI.sel = null; UI.chaud = false; UI.surp = false; }
+  function agir(a) {
+    const r = A.apply(S, qui(), a);
+    if (r.error) { toast(r.error); return rendu(); }
+    reinit();
+    rendu();
+  }
+  function clic(ev) {
+    const el = ev.target.closest("[data-a]");
+    if (!el) return;
+    if (el.classList.contains("voile") && ev.target !== el) return;
+    const a = el.dataset.a, v = el.dataset.v;
+    switch (a) {
+      case "modal": UI.modal = v; if (v === "nouvelle") UI.cfg = lireCfg(); return rendu();
+      case "fermer": UI.modal = null; return rendu();
+      case "accueil": UI.modal = null; UI.ecran = "accueil"; return rendu();
+      case "reprendre": UI.ecran = "jeu"; UI.modal = null; UI.pretPour = null; reinit(); return rendu();
+      case "voir": UI.modal = "vu"; return rendu();
+      case "vitesse": UI.vitesse = UI.vitesse === "rapide" ? "normale" : "rapide"; ecrireLS(CLE_VIT, UI.vitesse); return rendu();
+      case "pret": UI.pretPour = qui(); reinit(); return rendu();
+      case "cfg-n": UI.cfg.n = Number(v); return rendu();
+      case "cfg-ia": { const [j, ia] = v.split(":").map(Number); UI.cfg.joueurs[j].ia = !!ia; normaliserNoms(UI.cfg); return rendu(); }
+      case "lancer": return lancer();
+      case "sel": UI.sel = UI.sel === Number(v) ? null : Number(v); return rendu();
+      case "multi": {
+        const id = Number(v), i = UI.multi.indexOf(id);
+        const max = S.attente && S.attente.type === "cartes" ? S.attente.n : UI.mode === "fondations" ? 2 : 99;
+        if (i >= 0) UI.multi.splice(i, 1);
+        else { if (UI.multi.length >= max) UI.multi.shift(); UI.multi.push(id); }
+        return rendu();
+      }
+      case "valider-cartes": return agir({ type: "cartes", ids: UI.multi.slice() });
+      case "choisir": return agir({ type: "choisir", v: S.attente.options[Number(v)].v });
+      case "slot": { const [n, i] = v.split(":").map(Number); UI.slot = { n, i }; UI.mode = "batir"; UI.multi = []; UI.sel = null; return rendu(); }
+      case "mode-batir": UI.mode = "batir"; UI.multi = []; return rendu();
+      case "mode-fondations": UI.mode = "fondations"; UI.multi = []; return rendu();
+      case "mode-etendre": UI.mode = "etendre"; UI.slot = null; return rendu();
+      case "annuler": reinit(); return rendu();
+      case "etendre": return agir({ type: "etendre", obj: Number(v) });
+      case "deliberer": return agir({ type: "deliberer" });
+      case "fin": return agir({ type: "fin" });
+      case "brevet": return agir({ type: "brevet", id: Number(v) });
+      case "pouvoir": return agir({ type: "pouvoir", e: v });
+      case "chaud": UI.chaud = !UI.chaud; if (!UI.chaud) UI.surp = false; return rendu();
+      case "surp": UI.surp = !UI.surp; return rendu();
+      case "auto": {
+        const ids = A.paiementAuto(S, S.actif, UI.slot.n, UI.slot.i);
+        if (!ids) { toast("Pas de paiement automatique trouvé : choisissez les cartes vous-même."); return; }
+        UI.multi = ids; return rendu();
+      }
+      case "batir": {
+        const ch = UI.chaud ? J(S.actif).main.find(x => x.t === "BR-01") : null, su = UI.surp ? J(S.actif).main.find(x => x.t === "BR-10") : null;
+        return agir({ type: "batir", n: UI.slot.n, i: UI.slot.i, ids: UI.multi.slice(), chaudiere: ch ? ch.id : undefined, surpresseur: su ? su.id : undefined });
+      }
+      case "fondations": return agir({ type: "fondations", n: UI.slot.n, i: UI.slot.i, ids: UI.multi.slice() });
+    }
+  }
+  function lancer() {
+    const c = UI.cfg;
+    document.querySelectorAll("[data-nom]").forEach(i => { c.joueurs[Number(i.dataset.nom)].nom = i.value.trim(); });
+    normaliserNoms(c);
+    document.querySelectorAll("[data-profil]").forEach(s => { c.joueurs[Number(s.dataset.profil)].profil = s.value; });
+    ecrireLS(CLE_CFG, JSON.stringify(c));
+    S = A.nouvellePartie({ joueurs: c.joueurs.slice(0, c.n).map((p, j) => ({ nom: p.nom, ia: p.ia, profil: p.ia ? p.profil || IA.PROFILS_DEFAUT[j] : null })), graine: (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0 });
+    UI.ecran = "jeu"; UI.modal = null; UI.pretPour = null; UI.info = null; reinit();
+    rendu();
+  }
+  function survol(ev) {
+    if (!S || UI.ecran !== "jeu") return;
+    const el = ev.target.closest("[data-info]");
+    if (!el) return;
+    const k = el.dataset.info;
+    if (k === UI.info) return;
+    UI.info = k;
+    const box = $("#info");
+    if (box) box.innerHTML = contenuInfo(k);
+  }
+  document.addEventListener("input", ev => { const i = ev.target; if (i.dataset && i.dataset.nom !== undefined && UI.cfg) UI.cfg.joueurs[Number(i.dataset.nom)].nom = i.value; });
+  document.addEventListener("change", ev => { const i = ev.target; if (i.dataset && i.dataset.profil !== undefined && UI.cfg) UI.cfg.joueurs[Number(i.dataset.profil)].profil = i.value; });
+  document.addEventListener("click", clic);
+  document.addEventListener("mouseover", survol);
+  document.addEventListener("keydown", ev => { if (ev.key === "Escape") { if (UI.modal) UI.modal = null; else reinit(); rendu(); } });
+
+  S = charger();
+  rendu();
+  window.__IB = { get S() { return S; }, UI }; // pour le débogage
+})();
+</script>
+</body></html>

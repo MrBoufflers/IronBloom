@@ -1,0 +1,4 @@
+# Site Netlify « Iron Bloom » relié à main : la page du jeu (site/index.html), construite à chaque déploiement.
+[build]
+  command = "python3 tools/build.py --site"
+  publish = "site"
